@@ -1,0 +1,135 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String         @id @default(cuid())
+  email         String         @unique
+  name          String?
+  createdAt     DateTime       @default(now())
+  characters    Character[]
+  worlds        WorldSetting[]
+  plots         StoryPlot[]
+  conversations Conversation[]
+}
+
+model Character {
+  id            String          @id @default(cuid())
+  ownerId       String?
+  owner         User?           @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  name          String
+  imageUrl      String?
+  tagline       String
+  genre         String
+  isPublic      Boolean         @default(false)
+  profile       Json
+  greeting      String
+  worldId       String?
+  world         WorldSetting?   @relation(fields: [worldId], references: [id], onDelete: SetNull)
+  plots         PlotCharacter[]
+  conversations Conversation[]
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
+
+  @@index([ownerId])
+  @@index([isPublic, genre])
+}
+
+model WorldSetting {
+  id            String         @id @default(cuid())
+  ownerId       String
+  owner         User           @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  name          String
+  data          Json
+  characters    Character[]
+  conversations Conversation[]
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+
+  @@index([ownerId])
+}
+
+model StoryPlot {
+  id            String          @id @default(cuid())
+  ownerId       String
+  owner         User            @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  kind          String          @default("storychat")
+  title         String
+  summary       String?
+  data          Json
+  characters    PlotCharacter[]
+  conversations Conversation[]
+  createdAt     DateTime        @default(now())
+  updatedAt     DateTime        @updatedAt
+
+  @@index([ownerId])
+}
+
+model PlotCharacter {
+  plotId      String
+  characterId String
+  role        String?
+  plot        StoryPlot @relation(fields: [plotId], references: [id], onDelete: Cascade)
+  character   Character @relation(fields: [characterId], references: [id], onDelete: Cascade)
+
+  @@id([plotId, characterId])
+}
+
+model Conversation {
+  id          String        @id @default(cuid())
+  userId      String
+  user        User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  characterId String
+  character   Character     @relation(fields: [characterId], references: [id], onDelete: Cascade)
+  plotId      String?
+  plot        StoryPlot?    @relation(fields: [plotId], references: [id], onDelete: SetNull)
+  worldId     String?
+  world       WorldSetting? @relation(fields: [worldId], references: [id], onDelete: SetNull)
+  title       String        @default("새 대화")
+  sceneState  String?
+  messages    Message[]
+  memories    MemoryEntry[]
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  @@index([userId, updatedAt])
+  @@index([characterId])
+}
+
+model Message {
+  id             String       @id @default(cuid())
+  conversationId String
+  conversation   Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  role           String
+  content        String
+  createdAt      DateTime     @default(now())
+
+  @@index([conversationId, createdAt])
+}
+
+// 턴별 5W1H 기억 + 주요 사건(타임라인). 대화 프롬프트에 반영된다.
+model MemoryEntry {
+  id             String       @id @default(cuid())
+  conversationId String
+  conversation   Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  messageId      String?      @unique
+  turn           Int
+  who            String       @default("")
+  time           String       @default("")
+  place          String       @default("")
+  what           String       @default("")
+  why            String       @default("")
+  how            String       @default("")
+  isMajor        Boolean      @default(false)
+  eventTitle     String       @default("")
+  eventDesc      String       @default("")
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+
+  @@index([conversationId, turn])
+}
