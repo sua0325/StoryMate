@@ -1,0 +1,207 @@
+/* Only settings and chat mount this scope. The shell keeps its own palette. */
+.sm-appearance {
+  --screen: #09090b;
+  --panel: #18181b;
+  --raised: #303036;
+  --ink: #f4f4f5;
+  --muted: #b4b4bf;
+  --line: #46464f;
+  --danger: #fda4af;
+  --danger-surface: #421c25;
+  --success: #6ee7b7;
+  color-scheme: dark;
+  isolation: isolate;
+  color: var(--ink);
+  background: var(--screen);
+}
+.sm-appearance[data-sm-mode="light"] {
+  --screen: #f6f6f8;
+  --panel: #fff;
+  --raised: #e8e8ee;
+  --ink: #24242d;
+  --muted: #535461;
+  --line: #b6b6c1;
+  --danger: #902139;
+  --danger-surface: #fce8ec;
+  --success: #086346;
+  color-scheme: light;
+}
+.sm-appearance::before {
+  content: "";
+  position: fixed;
+  inset: 4rem 0 0;
+  z-index: -1;
+  background: var(--screen);
+  pointer-events: none;
+}
+.recent-chat-page[data-sm-mode="light"],
+.recent-chat-page[data-sm-mode="light"]::before {
+  background: var(--panel);
+}
+
+[data-chat-theme="purple"] {
+  --conversation: #0a0c13;
+  --other: #18181b;
+  --own: #6d3bc4;
+  --own-ink: #fff;
+  --link: #cdb3ff;
+}
+[data-chat-theme="blue"] {
+  --conversation: #151619;
+  --other: #292b30;
+  --own: #205fc0;
+  --own-ink: #fff;
+  --link: #a6caff;
+}
+[data-chat-theme="yellow"] {
+  --conversation: #202a31;
+  --other: #303c44;
+  --own: #dcc565;
+  --own-ink: #262318;
+  --link: #edda87;
+}
+[data-sm-mode="light"][data-chat-theme="purple"], [data-sm-mode="light"] [data-chat-theme="purple"] {
+  --conversation: #faf9fc;
+  --other: #f0edf5;
+  --link: #6232a3;
+}
+[data-sm-mode="light"][data-chat-theme="blue"], [data-sm-mode="light"] [data-chat-theme="blue"] {
+  --conversation: #fff;
+  --other: #f0f1f3;
+  --own: #1764cf;
+  --link: #164f9e;
+}
+[data-sm-mode="light"][data-chat-theme="yellow"], [data-sm-mode="light"] [data-chat-theme="yellow"] {
+  --conversation: #dce7ed;
+  --other: #fff;
+  --own: #ffe36a;
+  --own-ink: #29251b;
+  --link: #71540c;
+}
+
+/* Bridge the existing Tailwind form, memory and list styles within this scope. */
+.sm-appearance {
+  --other-ink: var(--ink);
+  --focus: var(--link);
+  --color-zinc-950: var(--screen);
+  --color-zinc-900: var(--panel);
+  --color-zinc-800: var(--raised);
+  --color-zinc-700: var(--line);
+  --color-zinc-600: var(--line);
+  --color-zinc-500: var(--muted);
+  --color-zinc-400: var(--muted);
+  --color-zinc-300: var(--ink);
+  --color-zinc-200: var(--ink);
+  --color-zinc-100: var(--ink);
+  --color-violet-950: var(--raised);
+  --color-violet-900: var(--line);
+  --color-violet-600: var(--own);
+  --color-violet-500: var(--link);
+  --color-violet-400: var(--link);
+  --color-violet-300: var(--link);
+  --color-pink-500: var(--link);
+  --color-pink-300: var(--link);
+  --color-red-950: var(--danger-surface);
+  --color-red-400: var(--danger);
+  --color-red-300: var(--danger);
+  --color-rose-400: var(--danger);
+  --color-emerald-400: var(--success);
+  accent-color: var(--link);
+}
+.sm-appearance .border-zinc-800 { border-color: var(--line); }
+.sm-appearance .bg-violet-600 { background: var(--own); color: var(--own-ink); }
+.sm-appearance .bg-violet-600:enabled:hover { filter: brightness(.94); }
+.sm-appearance .hover\:text-white:hover { color: var(--ink); }
+.sm-appearance :focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.conversation-surface, .theme-preview { background: var(--conversation); }
+.bubble-own { background: var(--own); color: var(--own-ink); }
+.bubble-other { background: var(--other); color: var(--other-ink); }
+.bubble-other em { color: var(--muted); }
+.sm-appearance .send-button:disabled {
+  background: var(--raised);
+  color: var(--muted);
+  cursor: not-allowed;
+}
+.mode-switch {
+  display: inline-flex;
+  padding: 3px;
+  background: var(--raised);
+  border-radius: .65rem;
+}
+.mode-switch label, .theme-cards label { position: relative; min-width: 0; cursor: pointer; }
+.mode-switch span {
+  display: block;
+  padding: .45rem 1.35rem;
+  border-radius: .45rem;
+  font-size: .875rem;
+  color: var(--muted);
+}
+.mode-switch input:checked + span { background: var(--panel); color: var(--ink); font-weight: 700; }
+.theme-picker { container-type: inline-size; }
+.theme-cards { display: grid; gap: .5rem; }
+.theme-card { display: grid; height: 100%; border: 2px solid var(--line); border-radius: .75rem; overflow: hidden; }
+.theme-preview { display: flex; flex-direction: column; gap: .4rem; padding: .65rem .5rem; }
+.theme-preview > span { padding: .28rem .4rem; font-size: .75rem; overflow-wrap: anywhere; }
+.theme-preview .bubble-other { align-self: flex-start; }
+.theme-preview .bubble-own { align-self: flex-end; }
+
+.conversation-surface {
+  --bubble-radius: 20px;
+  --tail-width: 24px;
+  --tail-height: 16px;
+  --tail-overhang: 5px;
+}
+.theme-preview {
+  --bubble-radius: 13px;
+  --tail-width: 16px;
+  --tail-height: 11px;
+  --tail-overhang: 4px;
+}
+:is(.bubble-own, .bubble-other) {
+  position: relative;
+  border-radius: var(--bubble-radius);
+}
+[data-bubble-tail]::after {
+  content: "";
+  position: absolute;
+  right: calc(-1 * var(--tail-overhang));
+  bottom: 0;
+  width: var(--tail-width);
+  height: var(--tail-height);
+  background: inherit;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 16'%3E%3Cpath d='M0 16C8 15 12 8 14 0H19C19 7 19 12 24 15C20 16 16 15 13 13C9 15 5 16 0 16Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  pointer-events: none;
+}
+.bubble-other[data-bubble-tail]::after {
+  right: auto;
+  left: calc(-1 * var(--tail-overhang));
+  transform: scaleX(-1);
+}
+.chat-message { padding-bottom: 1.125rem; }
+.chat-message :is(.bubble-own, .bubble-other) {
+  min-width: 0;
+  padding: .5rem .75rem;
+  overflow-wrap: anywhere;
+}
+.chat-message .message-time {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  margin-top: .125rem;
+  color: var(--muted);
+  line-height: 1rem;
+  white-space: nowrap;
+}
+.chat-message .bubble-own .message-time { left: auto; right: 0; }
+
+.theme-name { display: flex; align-items: center; justify-content: space-between; gap: .25rem; padding: .5rem; font-size: .875rem; font-weight: 600; }
+.theme-check { visibility: hidden; color: var(--link); }
+.theme-cards input:checked + span { border-color: var(--link); }
+.theme-cards input:checked + span .theme-check { visibility: visible; }
+.sm-appearance label input[type="radio"]:focus-visible + span { outline: 3px solid var(--focus); outline-offset: 2px; }
+@container (min-width: 31rem) {
+  .theme-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}

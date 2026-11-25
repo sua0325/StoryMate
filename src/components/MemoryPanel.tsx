@@ -5,8 +5,14 @@ import { MEM_FIELDS, type Memory } from "@/lib/memoryTypes";
 import { Btn, inputCls } from "./FormBits";
 
 type Draft = Omit<Memory, "id" | "turn">;
+const PAGE_SIZE = 4;
 const blank = (major = false): Draft => ({ who: "", time: "", place: "", what: "", why: "", how: "", isMajor: major, eventTitle: "", eventDesc: "" });
 const toDraft = (m: Memory): Draft => ({ who: m.who, time: m.time, place: m.place, what: m.what, why: m.why, how: m.how, isMajor: m.isMajor, eventTitle: m.eventTitle, eventDesc: m.eventDesc });
+
+function memoryTitle(memory: Memory) {
+  const candidates = [memory.eventTitle, memory.eventDesc, memory.what, ...MEM_FIELDS.map(([key]) => memory[key])];
+  return candidates.find((value) => value.trim())?.trim() ?? "기억";
+}
 
 function Form({ initial, busy, onSave, onCancel }: { initial: Draft; busy: boolean; onSave: (d: Draft) => void; onCancel: () => void }) {
   const [v, setV] = useState<Draft>(initial);
@@ -51,8 +57,25 @@ export default function MemoryPanel({ mode, conversationId, memories, setMemorie
 }) {
   const [editing, setEditing] = useState<string | null>(null); // 기억 id 또는 "new"
   const [busy, setBusy] = useState(false);
+  const [page, setPage] = useState(1);
+  const [expandedId, setExpandedId] = useState<string | null>(null);
   const sorted = [...memories].sort((a, b) => a.turn - b.turn);
   const events = sorted.filter((m) => m.isMajor);
+  const pageCount = Math.max(1, Math.ceil(sorted.length / PAGE_SIZE));
+  const currentPage = Math.min(page, pageCount);
+  const firstItem = (currentPage - 1) * PAGE_SIZE;
+
+  // Deletion or regeneration can remove the last page.
+  if (currentPage !== page) {
+    setPage(currentPage);
+    setExpandedId(null);
+  }
+
+  function changePage(nextPage: number) {
+    setPage(nextPage);
+    setExpandedId(null);
+    setEditing((current) => current === "new" ? current : null);
+  }
 
   async function add(d: Draft) {
     setBusy(true);
@@ -79,14 +102,15 @@ export default function MemoryPanel({ mode, conversationId, memories, setMemorie
     try {
       await api(`/api/memories/${id}`, "DELETE");
       setMemories((p) => p.filter((m) => m.id !== id));
+      setExpandedId((current) => current === id ? null : current);
       show("삭제했습니다.");
     } catch (e) { show((e as Error).message, "err"); }
   }
 
   const actions = (m: Memory) => (
-    <span className="flex gap-2 text-zinc-400">
-      <button type="button" title="수정" onClick={() => setEditing(m.id)} className="hover:text-violet-300">✎</button>
-      <button type="button" title="삭제" onClick={() => remove(m.id)} className="hover:text-rose-400">🗑</button>
+    <span className="flex shrink-0 gap-1 text-zinc-400">
+      <button type="button" title="수정" aria-label="수정" onClick={() => setEditing(m.id)} className="grid size-6 place-items-center rounded hover:text-violet-300">✎</button>
+      <button type="button" title="삭제" aria-label="삭제" onClick={() => remove(m.id)} className="grid size-6 place-items-center rounded hover:text-rose-400">🗑</button>
     </span>
   );
 
@@ -111,10 +135,10 @@ export default function MemoryPanel({ mode, conversationId, memories, setMemorie
               ) : (
                 <div className="rounded-lg border border-zinc-800 bg-zinc-900/60 p-2.5 text-xs">
                   <div className="mb-0.5 flex items-start justify-between gap-2">
-                    <div className="font-bold text-pink-300">[Turn {m.turn}] {m.eventTitle}</div>
+                    <div className="min-w-0 font-bold text-pink-300 [overflow-wrap:anywhere]">[Turn {m.turn}] {m.eventTitle}</div>
                     {actions(m)}
                   </div>
-                  <div className="text-[11px] leading-snug text-zinc-300">{m.eventDesc}</div>
+                  <div className="text-[11px] leading-snug whitespace-pre-wrap text-zinc-300 [overflow-wrap:anywhere]">{m.eventDesc}</div>
                 </div>
               )}
             </div>
@@ -125,7 +149,7 @@ export default function MemoryPanel({ mode, conversationId, memories, setMemorie
   }
 
   return (
-    <div className="space-y-3 p-4">
+    <div className="@container space-y-3 p-4">
       <div className="rounded-lg border border-violet-500/30 bg-violet-950/20 p-2.5 text-xs text-violet-300">
         <p className="mb-1 font-semibold">🛡 환각 방지 가이드레일</p>
         <p className="text-[11px] text-violet-300/80">AI가 잘못 적은 기억은 수정하거나 삭제하세요. 여기 있는 기록은 다음 응답부터 AI가 반드시 지켜야 할 사실로 쓰입니다.</p>
@@ -143,25 +167,59 @@ export default function MemoryPanel({ mode, conversationId, memories, setMemorie
       {editing === "new" && <Form initial={blank()} busy={busy} onSave={add} onCancel={() => setEditing(null)} />}
       {sorted.length === 0 && editing !== "new" && <p className="py-4 text-center text-xs text-zinc-500">아직 기억이 없습니다. 대화를 시작하면 턴마다 자동으로 정리됩니다.</p>}
 
-      {sorted.map((m) =>
-        editing === m.id ? (
-          <Form key={m.id} initial={toDraft(m)} busy={busy} onSave={(d) => update(m.id, d)} onCancel={() => setEditing(null)} />
-        ) : (
-          <div key={m.id} className="rounded-xl border border-zinc-800 bg-zinc-900/80 p-3 text-xs transition hover:border-violet-500/40">
-            <div className="mb-2 flex items-center justify-between border-b border-zinc-800 pb-1.5">
-              <span className="font-bold text-violet-400">
-                TURN {m.turn} 5W1H
-                {m.isMajor && <span className="ml-2 rounded bg-pink-500/20 px-1.5 py-0.5 text-[10px] font-medium text-pink-300">★ 주요 사건</span>}
+      {sorted.slice(firstItem, firstItem + PAGE_SIZE).map((m) => {
+        const expanded = expandedId === m.id;
+        const detailsId = `memory-details-${m.id}`;
+        return (
+          <div key={m.id} className={`rounded-xl border border-zinc-800 ${expanded ? "bg-[color-mix(in_srgb,var(--link)_8%,var(--panel))]" : "bg-zinc-900/80"}`}>
+            <button
+              type="button"
+              aria-expanded={expanded}
+              aria-controls={detailsId}
+              onClick={() => setExpandedId(expanded ? null : m.id)}
+              className="flex w-full items-center gap-3 rounded-xl p-3 text-left"
+            >
+              <span className="min-w-0 flex-1">
+                <span className="line-clamp-2 text-[13px]/5 font-semibold text-zinc-100 [overflow-wrap:anywhere]">{memoryTitle(m)}</span>
+                <span className="mt-1 block text-[11px] text-zinc-500">{m.turn}번째 대화</span>
               </span>
-              {actions(m)}
-            </div>
-            <div className="grid grid-cols-2 gap-x-2 gap-y-1.5 text-[11px]">
-              {MEM_FIELDS.map(([k, label]) => (
-                <div key={k}><span className="text-zinc-500">{label}:</span> <span className="font-medium text-zinc-200">{m[k] || "-"}</span></div>
-              ))}
+              <span aria-hidden="true" className={`mr-1 size-2 shrink-0 border-r border-b border-current text-zinc-500 ${expanded ? "rotate-225" : "rotate-45"}`} />
+            </button>
+            <div id={detailsId} hidden={!expanded} className="space-y-3 px-3 pb-3">
+              {editing === m.id ? (
+                <Form initial={toDraft(m)} busy={busy} onSave={(d) => update(m.id, d)} onCancel={() => setEditing(null)} />
+              ) : (
+                <>
+                  {(m.eventTitle.trim() || m.eventDesc.trim()) && (
+                    <div className="space-y-1 text-xs leading-relaxed whitespace-pre-wrap text-zinc-100 [overflow-wrap:anywhere]">
+                      {m.eventTitle.trim() && <p className="font-semibold">{m.eventTitle}</p>}
+                      {m.eventDesc.trim() && <p>{m.eventDesc}</p>}
+                    </div>
+                  )}
+                  <dl className="grid grid-cols-1 gap-x-4 gap-y-2 text-xs leading-relaxed @md:grid-cols-2">
+                    {MEM_FIELDS.map(([k, label]) => (
+                      <div key={k} className="grid grid-cols-[3em_minmax(0,1fr)] items-baseline gap-x-2">
+                        <dt className="text-zinc-500">{label}</dt>
+                        <dd className="whitespace-pre-wrap text-zinc-100 [overflow-wrap:anywhere]">{m[k] || "-"}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                  <div className="flex items-center justify-end gap-2 text-xs">
+                    {m.isMajor && <span className="mr-auto text-zinc-500">★ 주요 사건</span>}
+                    {actions(m)}
+                  </div>
+                </>
+              )}
             </div>
           </div>
-        )
+        );
+      })}
+      {pageCount > 1 && (
+        <nav aria-label="기억 목록 페이지" className="flex items-center justify-between gap-2">
+          <Btn variant="ghost" disabled={currentPage === 1} onClick={() => changePage(currentPage - 1)} className="px-3 py-1.5 text-xs">이전</Btn>
+          <span aria-live="polite" className="text-xs text-zinc-500">{currentPage} / {pageCount} 페이지</span>
+          <Btn variant="ghost" disabled={currentPage === pageCount} onClick={() => changePage(currentPage + 1)} className="px-3 py-1.5 text-xs">다음</Btn>
+        </nav>
       )}
     </div>
   );
