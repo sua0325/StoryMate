@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { prisma } from "@/lib/db";
-import { getUser } from "@/lib/auth";
+import { AuthError, getUser } from "@/lib/auth";
 import { LlmError, streamChat } from "@/lib/llm";
 import { buildSystemPrompt, trimHistory } from "@/lib/prompt";
 import { normalizePlot, normalizeProfile, normalizeWorld } from "@/lib/schemas";
@@ -9,7 +9,13 @@ export const maxDuration = 60;
 const Body = z.object({ conversationId: z.string(), content: z.string().trim().min(1).max(4000) });
 
 export async function POST(req: Request) {
-  const user = await getUser();
+    let user;
+  try {
+    user = await getUser();
+  } catch (e) {
+    if (e instanceof AuthError) return new Response("로그인이 필요합니다.", { status: 401 });
+    throw e;
+  }
   const parsed = Body.safeParse(await req.json().catch(() => null));
   if (!parsed.success) return new Response("메시지를 입력하세요.", { status: 400 });
   const { conversationId, content } = parsed.data;
