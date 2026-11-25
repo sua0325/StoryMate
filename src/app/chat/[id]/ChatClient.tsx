@@ -304,15 +304,21 @@ export default function ChatClient({ conversationId, initialTitle, character, pl
         <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
           {tab === "info" ? (
             <div className="space-y-4 p-4">
-              <div className="flex flex-col items-center gap-2 rounded-2xl border border-zinc-800 bg-zinc-900/60 p-4 text-center">
+              <div className="flex flex-col items-center gap-2 rounded-2xl border border-zinc-800 bg-[color-mix(in_srgb,var(--panel),var(--raised)_55%)] p-4 text-center">
                 <Avatar name={character.name} imageUrl={character.imageUrl} size={88} />
                 <div className="text-lg font-bold">{character.name}</div>
                 <span className="rounded-full bg-zinc-800 px-2 py-0.5 text-xs">{character.genre}</span>
-                <div className="text-sm text-violet-300">{character.tagline}</div>
+                <div className="w-full break-keep text-sm text-violet-300 [overflow-wrap:anywhere]">{character.tagline}</div>
                 {character.about && <p className="line-clamp-4 text-xs text-zinc-400">{character.about}</p>}
-                <div className="flex gap-3 text-xs">
-                  <Link href={`/characters/${character.id}`} className="text-zinc-400 hover:text-white">프로필</Link>
-                  {character.canEdit && <Link href={`/characters/${character.id}/edit`} className="text-zinc-400 hover:text-white">설정 수정</Link>}
+                <div className="mt-1 flex flex-wrap justify-center gap-2 text-xs font-medium">
+                  <Link href={`/characters/${character.id}`} className="inline-flex min-h-11 items-center justify-center gap-1 rounded-lg bg-zinc-800 px-3 text-zinc-100 hover:bg-zinc-900">
+                    프로필 보기 <span aria-hidden="true" className="text-sm">›</span>
+                  </Link>
+                  {character.canEdit && (
+                    <Link href={`/characters/${character.id}/edit`} className="inline-flex min-h-11 items-center justify-center gap-1 rounded-lg border border-zinc-700 px-3 text-zinc-100 hover:bg-zinc-800">
+                      <span aria-hidden="true" className="text-sm">✎</span> 설정 수정
+                    </Link>
+                  )}
                 </div>
               </div>
 

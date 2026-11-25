@@ -34,6 +34,10 @@
   background: var(--screen);
   pointer-events: none;
 }
+.recent-chat-page[data-sm-mode="light"],
+.recent-chat-page[data-sm-mode="light"]::before {
+  background: var(--panel);
+}
 
 [data-chat-theme="purple"] {
   --conversation: #0a0c13;
@@ -119,7 +123,6 @@
 .sm-appearance .send-button:disabled {
   background: var(--raised);
   color: var(--muted);
-  border: 1px dashed var(--muted);
   cursor: not-allowed;
 }
 .mode-switch {
