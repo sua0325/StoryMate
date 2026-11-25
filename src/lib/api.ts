@@ -2,7 +2,8 @@ import { NextResponse } from "next/server";
 import { ZodError } from "zod";
 import { LlmError } from "@/lib/llm";
 
-export const fail = (message: string, status = 400) => NextResponse.json({ error: message }, { status });
+export const fail = (message: string, status = 400, code?: string) =>
+  NextResponse.json(code ? { error: message, code } : { error: message }, { status });
 
 /** 모든 라우트 핸들러를 감싸 오류를 사용자 메시지로 변환 */
 export async function guard(fn: () => Promise<Response>): Promise<Response> {
