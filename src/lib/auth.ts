@@ -14,3 +14,21 @@ export async function getUser() {
 export async function getUserId() {
   return (await getUser()).id;
 }
+
+import type { User as AuthUser } from "@supabase/supabase-js";
+
+/** Supabase 로그인 사용자 → 우리 DB User. 없으면 만들고, 같은 이메일의 User가 있으면 authId로 연결한다. */
+export async function ensureAppUser(a: AuthUser) {
+  const select = { id: true, email: true, name: true } as const;
+  const linked = await prisma.user.findUnique({ where: { authId: a.id }, select });
+  if (linked) return linked;
+
+  const email = (a.email ?? "").toLowerCase();
+  const name = typeof a.user_metadata?.name === "string" ? a.user_metadata.name : null;
+  return prisma.user.upsert({
+    where: { email },
+    update: { authId: a.id },
+    create: { authId: a.id, email, name },
+    select,
+  });
+}
