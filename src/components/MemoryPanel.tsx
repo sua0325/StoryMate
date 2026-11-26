@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useId, useState } from "react";
 import { api } from "@/lib/client";
 import { MEM_FIELDS, type Memory } from "@/lib/memoryTypes";
 import { Btn, inputCls } from "./FormBits";
@@ -59,6 +59,7 @@ export default function MemoryPanel({ mode, conversationId, memories, setMemorie
   const [busy, setBusy] = useState(false);
   const [page, setPage] = useState(1);
   const [expandedId, setExpandedId] = useState<string | null>(null);
+  const regenerateDescriptionId = useId();
   const sorted = [...memories].sort((a, b) => a.turn - b.turn);
   const events = sorted.filter((m) => m.isMajor);
   const pageCount = Math.max(1, Math.ceil(sorted.length / PAGE_SIZE));
@@ -151,17 +152,18 @@ export default function MemoryPanel({ mode, conversationId, memories, setMemorie
   return (
     <div className="@container space-y-3 p-4">
       <div className="rounded-lg border border-violet-500/30 bg-violet-950/20 p-2.5 text-xs text-violet-300">
-        <p className="mb-1 font-semibold">🛡 환각 방지 가이드레일</p>
-        <p className="text-[11px] text-violet-300/80">AI가 잘못 적은 기억은 수정하거나 삭제하세요. 여기 있는 기록은 다음 응답부터 AI가 반드시 지켜야 할 사실로 쓰입니다.</p>
+        <p className="mb-1 font-semibold">🛡 캐릭터가 기억하는 내용이에요</p>
+        <p className="text-[11px] text-violet-300/80">AI는 이 기록을 참고해 대화를 이어가요. 실제 대화와 다르게 적힌 기억은 수정하거나 삭제할 수 있어요.</p>
       </div>
 
       <label className="flex items-center gap-2 text-xs text-zinc-300">
-        <input type="checkbox" checked={auto} onChange={(e) => onAuto(e.target.checked)} /> 대화할 때마다 5W1H 자동 정리
+        <input type="checkbox" checked={auto} onChange={(e) => onAuto(e.target.checked)} /> 대화할 때마다 기억 자동 정리
       </label>
       <div className="flex gap-2">
-        <Btn variant="ghost" onClick={() => setEditing("new")} className="flex-1 py-1.5 text-xs">+ 기억 직접 추가</Btn>
-        <Btn variant="ghost" onClick={onRegenerate} disabled={extracting} className="flex-1 py-1.5 text-xs">{extracting ? "정리 중…" : "마지막 턴 다시 정리"}</Btn>
+        <Btn variant="ghost" onClick={() => setEditing("new")} className="flex-1 py-1.5 text-xs">기억 추가</Btn>
+        <Btn variant="ghost" onClick={onRegenerate} disabled={extracting} aria-describedby={regenerateDescriptionId} className="flex-1 py-1.5 text-xs">{extracting ? "정리 중…" : "최근 대화 다시 정리"}</Btn>
       </div>
+      <span id={regenerateDescriptionId} hidden>가장 최근 한 차례의 대화만 다시 정리해요.</span>
       {extracting && <p className="animate-pulse text-xs text-violet-300">5W1H 기억을 정리하는 중…</p>}
 
       {editing === "new" && <Form initial={blank()} busy={busy} onSave={add} onCancel={() => setEditing(null)} />}

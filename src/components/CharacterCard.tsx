@@ -22,7 +22,7 @@ export default function CharacterCard({ c }: { c: CardChar }) {
       </div>
       <div className="space-y-1 px-1 pt-1 pb-1">
         <div className="truncate text-base font-semibold text-zinc-100 sm:text-lg">{c.name}</div>
-        <div className="line-clamp-1 text-xs font-medium text-violet-300">{c.tagline}</div>
+        <div className="whitespace-pre-wrap wrap-anywhere text-xs font-medium text-violet-300">{c.tagline}</div>
         <div className="line-clamp-2 min-h-8 text-xs leading-4 text-zinc-400">{p.personality || p.background || ""}</div>
       </div>
     </Link>

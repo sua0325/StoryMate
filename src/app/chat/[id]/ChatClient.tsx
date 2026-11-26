@@ -296,7 +296,7 @@ export default function ChatClient({ conversationId, initialTitle, character, pl
       >
         <div className="flex shrink-0 items-center border-b border-zinc-800 bg-zinc-900/60">
           {tabBtn("info", "캐릭터")}
-          {tabBtn("memory", "🧠 5W1H 기억")}
+          {tabBtn("memory", "기억 노트")}
           {tabBtn("timeline", "타임라인")}
           <button ref={panelCloseRef} type="button" onClick={closePanel} className="self-stretch px-3 text-zinc-500 hover:text-white xl:hidden" aria-label="정보·기억 닫기">✕</button>
         </div>

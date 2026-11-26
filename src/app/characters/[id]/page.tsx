@@ -36,7 +36,7 @@ export default async function CharacterPage({ params }: { params: Promise<{ id: 
             <h1 className="truncate text-2xl font-bold">{c.name}</h1>
             <span className="rounded-full bg-zinc-800 px-2 py-0.5 text-xs">{c.genre}</span>
           </div>
-          <p className="text-sm text-violet-300">{c.tagline}</p>
+          <p className="whitespace-pre-wrap wrap-anywhere text-sm text-violet-300">{c.tagline}</p>
           {isOwner && <Link href={`/characters/${c.id}/edit`} className="mt-1 inline-block text-sm text-zinc-400 hover:text-white">✏️ 캐릭터 설정 수정</Link>}
         </div>
       </div>
@@ -65,7 +65,7 @@ export default async function CharacterPage({ params }: { params: Promise<{ id: 
         {PROFILE_FIELDS.filter((f) => f.key !== "rules" && profile[f.key]).map((f) => (
           <div key={f.key}>
             <div className="text-xs text-zinc-500">{f.label}</div>
-            <p className="whitespace-pre-wrap text-sm text-zinc-200">{profile[f.key]}</p>
+            <p className="whitespace-pre-wrap wrap-anywhere text-sm text-zinc-200">{profile[f.key]}</p>
           </div>
         ))}
       </section>
