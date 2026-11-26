@@ -134,7 +134,7 @@ export default function PlotEditor({ id, initial, characters }: {
         )
       )}
 
-      <nav aria-label="플롯 작성 단계" className="rounded-2xl border border-zinc-800 bg-zinc-900/50 px-3 py-4 sm:px-5">
+      <nav aria-label="플롯 작성 단계" className="py-2">
         <ol className="flex items-center justify-center gap-2">
           {EDIT_STEPS.map((label, index) => (
             <li key={label}>
