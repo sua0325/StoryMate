@@ -25,6 +25,7 @@ export default async function CharacterPage({ params }: { params: Promise<{ id: 
   const linked = new Set(c.plots.map((p) => p.plotId));
   const plotOpts = [...plots.map((p) => ({ ...p, linked: linked.has(p.id) }))].sort((a, b) => Number(b.linked) - Number(a.linked));
   const profile = normalizeProfile(c.profile);
+  const visibleFields = PROFILE_FIELDS.filter((f) => f.key !== "rules" && profile[f.key]);
   const isOwner = c.ownerId === userId;
 
   return (
@@ -55,20 +56,26 @@ export default async function CharacterPage({ params }: { params: Promise<{ id: 
         </section>
       )}
 
-      <section className="space-y-3 rounded-2xl border border-zinc-800 bg-zinc-900/50 p-4">
-        <h2 className="font-semibold">첫 인사말</h2>
-        <p className="whitespace-pre-wrap text-sm text-zinc-300">{c.greeting}</p>
-      </section>
+      {c.greeting.trim() && (
+        <section className="space-y-2">
+          <h2 className="font-semibold">첫 인사말</h2>
+          <p className="whitespace-pre-wrap rounded-2xl border border-zinc-800 bg-zinc-900/50 p-4 text-sm text-zinc-300">{c.greeting}</p>
+        </section>
+      )}
 
-      <section className="space-y-3 rounded-2xl border border-zinc-800 bg-zinc-900/50 p-4">
-        <h2 className="font-semibold">캐릭터 정보</h2>
-        {PROFILE_FIELDS.filter((f) => f.key !== "rules" && profile[f.key]).map((f) => (
-          <div key={f.key}>
-            <div className="text-xs text-zinc-500">{f.label}</div>
-            <p className="whitespace-pre-wrap wrap-anywhere text-sm text-zinc-200">{profile[f.key]}</p>
+      {visibleFields.length > 0 && (
+        <section className="space-y-2">
+          <h2 className="font-semibold">캐릭터 정보</h2>
+          <div className="space-y-3 rounded-2xl border border-zinc-800 bg-zinc-900/50 p-4">
+            {visibleFields.map((f) => (
+              <div key={f.key}>
+                <div className="text-xs text-zinc-500">{f.label}</div>
+                <p className="whitespace-pre-wrap wrap-anywhere text-sm text-zinc-200">{profile[f.key]}</p>
+              </div>
+            ))}
           </div>
-        ))}
-      </section>
+        </section>
+      )}
     </div>
   );
 }
