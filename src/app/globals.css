@@ -87,6 +87,7 @@ body {
   background: var(--screen);
   color: var(--ink);
   font-family:
+    var(--font-pretendard, system-ui),
     system-ui,
     -apple-system,
     "Segoe UI",
