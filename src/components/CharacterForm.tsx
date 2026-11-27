@@ -19,10 +19,13 @@ const profileFields = PROFILE_FIELDS.filter((field) => profileKeys.includes(fiel
 const conversationFields = PROFILE_FIELDS.filter((field) => conversationKeys.includes(field.key));
 const detailFields = PROFILE_FIELDS.filter((field) => !profileKeys.includes(field.key) && !conversationKeys.includes(field.key));
 
-function FormSection({ title, defaultOpen, children }: { title: string; defaultOpen?: boolean; children: ReactNode }) {
+function FormSection({ title, defaultOpen, showChevron, children }: { title: string; defaultOpen?: boolean; showChevron?: boolean; children: ReactNode }) {
   return (
-    <details open={defaultOpen} className="rounded-2xl border border-zinc-700 bg-zinc-900/50">
-      <summary className="cursor-pointer rounded-2xl px-4 py-3 font-semibold text-zinc-100">{title}</summary>
+    <details open={defaultOpen} className="group/section rounded-2xl border border-zinc-700 bg-zinc-900/50">
+      <summary className={`cursor-pointer rounded-2xl px-4 py-3 font-semibold text-zinc-100${showChevron ? " flex list-none items-center justify-between gap-3 [&::-webkit-details-marker]:hidden" : ""}`}>
+        {title}
+        {showChevron && <span aria-hidden="true" className="mr-1 size-2 shrink-0 -rotate-45 border-r border-b group-open/section:rotate-45" />}
+      </summary>
       <div className="space-y-4 px-4 pb-4">{children}</div>
     </details>
   );
@@ -162,7 +165,7 @@ export default function CharacterForm({ id, initial, worlds }: { id?: string; in
         </div>
       )}
 
-      <FormSection title="AI로 초안 만들기" defaultOpen={!id}>
+      <FormSection title={id ? "AI로 초안 만들기 ✨" : "✨ AI로 초안 만들기"} defaultOpen={!id} showChevron>
         <Field label="캐릭터 아이디어" hint={id ? "생성한 초안이 이름, 소개, 장르, 첫 인사말과 서술 항목을 채웁니다." : "간단한 아이디어를 적으면 프로필과 첫 인사말을 채워 줍니다."}>
           <TextArea rows={2} value={idea} onChange={(e) => setIdea(e.target.value)} placeholder="예: 비 오는 날마다 나타나는 무뚝뚝한 우산 가게 주인" />
         </Field>
