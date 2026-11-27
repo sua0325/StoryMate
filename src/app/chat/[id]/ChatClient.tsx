@@ -202,21 +202,21 @@ export default function ChatClient({ conversationId, initialTitle, character, pl
   const lastEmptyAi = busy && messages[messages.length - 1]?.content === "";
   const tabBtn = (t: Tab, label: string) => (
     <button type="button" onClick={() => setTab(t)}
-      className={`flex-1 border-b-2 py-3 text-xs font-semibold transition ${tab === t ? "border-violet-500 text-violet-300" : "border-transparent text-zinc-400 hover:text-zinc-200"}`}>{label}</button>
+      className={`flex-1 border-b-2 py-3 text-xs font-semibold transition ${tab === t ? "border-brand-active text-brand-accent" : "border-transparent text-zinc-400 hover:text-zinc-200"}`}>{label}</button>
   );
 
   return (
     <AppearanceScope className="relative -mx-4 -my-6 flex h-[calc(100dvh-4rem)] overflow-hidden">
       {/* 왼쪽: 대화 목록 */}
-      <aside className="hidden w-64 shrink-0 flex-col border-r border-zinc-800 bg-zinc-950 lg:flex">
-        <div className="flex items-center justify-between border-b border-zinc-800 px-4 py-3">
+      <aside className="hidden w-64 shrink-0 flex-col border-r border-zinc-700 bg-zinc-950 lg:flex">
+        <div className="flex items-center justify-between border-b border-zinc-700 px-4 py-3">
           <span className="text-xs font-semibold uppercase tracking-wider text-zinc-400">대화 목록</span>
-          <button type="button" onClick={newChat} className="rounded-md bg-violet-600 px-2 py-1 text-xs hover:bg-violet-500">+ 새 대화</button>
+          <button type="button" onClick={newChat} className="rounded-md bg-brand-fill px-2 py-1 text-xs text-white hover:bg-brand-hover">+ 새 대화</button>
         </div>
         <div className="flex-1 space-y-1 overflow-y-auto p-2">
           {conversations.map((c) => (
             <Link key={c.id} href={`/chat/${c.id}`}
-              className={`flex items-center gap-3 rounded-xl border p-2 transition ${c.id === conversationId ? "border-violet-500 bg-violet-500/10" : "border-transparent hover:bg-zinc-900"}`}>
+              className={`flex items-center gap-3 rounded-xl border p-2 transition ${c.id === conversationId ? "border-brand-active bg-brand-accent/10" : "border-transparent hover:bg-zinc-900"}`}>
               <Avatar name={c.characterName} imageUrl={c.imageUrl} size={36} />
               <div className="min-w-0 flex-1">
                 <div className="truncate text-sm font-medium text-zinc-100">{c.title}</div>
@@ -231,8 +231,8 @@ export default function ChatClient({ conversationId, initialTitle, character, pl
 
       {/* 가운데: 채팅 */}
       <section className="conversation-surface flex min-w-0 flex-1 flex-col">
-        <div className="flex h-16 shrink-0 items-center gap-3 border-b border-zinc-800 bg-zinc-900/50 px-4">
-          <Link href="/chat" className="text-zinc-400 hover:text-white lg:hidden" aria-label="대화 목록">←</Link>
+        <div className="flex h-16 shrink-0 items-center gap-3 border-b border-zinc-700 bg-zinc-900/50 px-4">
+          <Link href="/chat" className="text-zinc-400 hover:text-zinc-100 lg:hidden" aria-label="대화 목록">←</Link>
           <Link href={`/characters/${character.id}`}><Avatar name={character.name} imageUrl={character.imageUrl} size={40} /></Link>
           <div className="min-w-0 flex-1">
             {editing ? (
@@ -240,7 +240,7 @@ export default function ChatClient({ conversationId, initialTitle, character, pl
                 onKeyDown={(e) => { if (e.key === "Enter") (e.target as HTMLInputElement).blur(); if (e.key === "Escape") setEditing(false); }}
                 className="w-full rounded border border-zinc-600 bg-zinc-900 px-2 py-1 text-sm" />
             ) : (
-              <button type="button" onClick={() => setEditing(true)} className="block max-w-full truncate text-left text-sm font-semibold hover:text-violet-300" title="제목 수정">{title} ✎</button>
+              <button type="button" onClick={() => setEditing(true)} className="block max-w-full truncate text-left text-sm font-semibold hover:text-brand-accent-hover" title="제목 수정">{title} ✎</button>
             )}
             <div className="flex items-center gap-1.5 text-xs text-zinc-400"><span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />{character.name}</div>
           </div>
@@ -264,11 +264,11 @@ export default function ChatClient({ conversationId, initialTitle, character, pl
           <div ref={bottomRef} />
         </div>
 
-        {lastEmptyAi && <div className="border-t border-violet-900/30 bg-violet-950/20 px-4 py-1.5 text-xs text-violet-300">{character.name}이(가) 답장을 쓰는 중…</div>}
-        {!lastEmptyAi && extracting && <div className="border-t border-violet-900/30 bg-violet-950/20 px-4 py-1.5 text-xs text-violet-300">🧠 5W1H 기억과 타임라인을 정리하는 중…</div>}
+        {lastEmptyAi && <div className="border-t border-zinc-700/30 bg-zinc-800/20 px-4 py-1.5 text-xs text-brand-accent">{character.name}이(가) 답장을 쓰는 중…</div>}
+        {!lastEmptyAi && extracting && <div className="border-t border-zinc-700/30 bg-zinc-800/20 px-4 py-1.5 text-xs text-brand-accent">🧠 5W1H 기억과 타임라인을 정리하는 중…</div>}
         {error && <p className="border-t border-red-900/40 bg-red-950/30 px-4 py-2 text-sm text-red-300">⚠ {error}</p>}
 
-        <div className="shrink-0 border-t border-zinc-800 bg-zinc-900/80 p-3">
+        <div className="shrink-0 border-t border-zinc-700 bg-zinc-900/80 p-3">
           <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-2">
             <textarea
               value={input}
@@ -277,10 +277,10 @@ export default function ChatClient({ conversationId, initialTitle, character, pl
               rows={2}
               maxLength={4000}
               placeholder="메시지를 입력하세요  (*행동이나 상황은 별표로 감싸세요*)"
-              className="max-h-32 w-full min-w-0 resize-none rounded-xl border border-zinc-700 bg-zinc-950 px-4 py-3 text-sm placeholder:text-zinc-500 focus:border-violet-500 focus:outline-none"
+              className="max-h-32 w-full min-w-0 resize-none rounded-xl border border-zinc-700 bg-zinc-950 px-4 py-3 text-sm placeholder:text-zinc-500 focus:border-brand-accent focus:outline-none"
             />
             <button type="button" onClick={send} disabled={busy || !input.trim()}
-              className="send-button whitespace-nowrap rounded-xl border border-transparent bg-violet-600 px-5 text-sm font-medium">{busy ? "…" : "전송"}</button>
+              className="send-button whitespace-nowrap rounded-xl border border-transparent px-5 text-sm font-medium">{busy ? "…" : "전송"}</button>
           </div>
           <p className="mt-1.5 px-1 text-[11px] text-zinc-500">Enter 전송 · Shift+Enter 줄바꿈</p>
         </div>
@@ -292,23 +292,23 @@ export default function ChatClient({ conversationId, initialTitle, character, pl
         id="chat-info-panel"
         aria-label="정보·기억"
         onCancel={(event) => { event.preventDefault(); closePanel(); }}
-        className="fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-none w-80 max-w-[calc(100%_-_1rem)] shrink-0 flex-col overflow-hidden border-l border-zinc-800 bg-zinc-950 text-inherit open:flex backdrop:bg-black/40 xl:static xl:h-full"
+        className="fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-none w-80 max-w-[calc(100%_-_1rem)] shrink-0 flex-col overflow-hidden border-l border-zinc-700 bg-zinc-950 text-inherit open:flex backdrop:bg-black/40 xl:static xl:h-full"
       >
-        <div className="flex shrink-0 items-center border-b border-zinc-800 bg-zinc-900/60">
+        <div className="flex shrink-0 items-center border-b border-zinc-700 bg-zinc-900/60">
           {tabBtn("info", "캐릭터")}
           {tabBtn("memory", "기억 노트")}
           {tabBtn("timeline", "타임라인")}
-          <button ref={panelCloseRef} type="button" onClick={closePanel} className="self-stretch px-3 text-zinc-500 hover:text-white xl:hidden" aria-label="정보·기억 닫기">✕</button>
+          <button ref={panelCloseRef} type="button" onClick={closePanel} className="self-stretch px-3 text-zinc-500 hover:text-zinc-100 xl:hidden" aria-label="정보·기억 닫기">✕</button>
         </div>
 
         <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
           {tab === "info" ? (
             <div className="space-y-4 p-4">
-              <div className="flex flex-col items-center gap-2 rounded-2xl border border-zinc-800 bg-[color-mix(in_srgb,var(--panel),var(--raised)_55%)] p-4 text-center">
+              <div className="flex flex-col items-center gap-2 rounded-2xl border border-zinc-700 bg-[color-mix(in_srgb,var(--panel),var(--raised)_55%)] p-4 text-center">
                 <Avatar name={character.name} imageUrl={character.imageUrl} size={88} />
                 <div className="text-lg font-bold">{character.name}</div>
                 <span className="rounded-full bg-zinc-800 px-2 py-0.5 text-xs">{character.genre}</span>
-                <div className="w-full break-keep text-sm text-violet-300 [overflow-wrap:anywhere]">{character.tagline}</div>
+                <div className="w-full break-keep text-sm text-brand-accent [overflow-wrap:anywhere]">{character.tagline}</div>
                 {character.about && <p className="line-clamp-4 text-xs text-zinc-400">{character.about}</p>}
                 <div className="mt-1 flex flex-wrap justify-center gap-2 text-xs font-medium">
                   <Link href={`/characters/${character.id}`} className="inline-flex min-h-11 items-center justify-center gap-1 rounded-lg bg-zinc-800 px-3 text-zinc-100 hover:bg-zinc-900">
@@ -322,7 +322,7 @@ export default function ChatClient({ conversationId, initialTitle, character, pl
                 </div>
               </div>
 
-              <div className="space-y-2 rounded-2xl border border-zinc-800 bg-zinc-900/60 p-4">
+              <div className="space-y-2 rounded-2xl border border-zinc-700 bg-zinc-900/60 p-4">
                 <div className="text-sm font-semibold">이 대화에 반영할 설정</div>
                 <Select value={plot} onChange={(e) => connect("plot", e.target.value)}>
                   <option value="">플롯 연결 없음</option>

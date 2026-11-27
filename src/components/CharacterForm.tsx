@@ -21,7 +21,7 @@ const detailFields = PROFILE_FIELDS.filter((field) => !profileKeys.includes(fiel
 
 function FormSection({ title, defaultOpen, children }: { title: string; defaultOpen?: boolean; children: ReactNode }) {
   return (
-    <details open={defaultOpen} className="rounded-2xl border border-zinc-800 bg-zinc-900/50">
+    <details open={defaultOpen} className="rounded-2xl border border-zinc-700 bg-zinc-900/50">
       <summary className="cursor-pointer rounded-2xl px-4 py-3 font-semibold text-zinc-100">{title}</summary>
       <div className="space-y-4 px-4 pb-4">{children}</div>
     </details>
@@ -40,7 +40,7 @@ function ImageLink({ name, value, onChange }: { name: string; value: string; onC
       <div className="flex flex-wrap items-center gap-4">
         <div className="space-y-2 text-xs text-zinc-400">
           {editing && <p>목록용</p>}
-          <div className="flex h-24 w-[90px] items-center justify-center overflow-hidden rounded-xl border border-zinc-800 bg-zinc-900">
+          <div className="flex h-24 w-[90px] items-center justify-center overflow-hidden rounded-xl border border-zinc-700 bg-zinc-900">
             {previewUrl ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img key={previewUrl} src={previewUrl} alt="목록용 프로필 이미지 미리보기" onError={() => setFailedUrl(previewUrl)} className="h-full w-full object-cover" />
@@ -153,11 +153,11 @@ export default function CharacterForm({ id, initial, worlds }: { id?: string; in
       <h1 className="text-xl font-bold">{id ? "캐릭터 수정" : "새 캐릭터 만들기"}</h1>
 
       {id && initial && (
-        <div className="flex items-center gap-4 rounded-2xl border border-zinc-800 bg-zinc-900/50 p-4">
+        <div className="flex items-center gap-4 rounded-2xl border border-zinc-700 bg-zinc-900/50 p-4">
           <Avatar name={initial.name} imageUrl={initial.imageUrl} size={72} />
           <div className="min-w-0">
             <p className="wrap-anywhere text-lg font-semibold">{initial.name}</p>
-            <p className="whitespace-pre-wrap wrap-anywhere text-sm text-violet-300">{initial.tagline}</p>
+            <p className="whitespace-pre-wrap wrap-anywhere text-sm text-brand-accent">{initial.tagline}</p>
           </div>
         </div>
       )}
@@ -220,7 +220,7 @@ export default function CharacterForm({ id, initial, worlds }: { id?: string; in
         {detailFields.map(renderProfileField)}
       </FormSection>
 
-      <div className="sticky bottom-0 z-10 flex gap-2 border-t border-zinc-800 bg-zinc-950/95 py-3">
+      <div className="sticky bottom-0 z-10 flex gap-2 border-t border-zinc-700 bg-zinc-950/95 py-3">
         <Btn type="submit" disabled={busy || aiBusy} className="flex-1 py-3">{busy ? "저장 중…" : id ? "변경사항 저장" : "캐릭터 생성"}</Btn>
         {id && <Btn variant="danger" disabled={busy || aiBusy} onClick={remove}>삭제</Btn>}
       </div>

@@ -28,7 +28,7 @@ export default function StartChat({ characterId, plots, worlds, defaultWorldId }
     }
   }
   return (
-    <div className="space-y-3 rounded-2xl border border-zinc-800 bg-zinc-900/60 p-4">
+    <div className="space-y-3 rounded-2xl border border-zinc-700 bg-zinc-900/60 p-4">
       <div className="grid gap-3 sm:grid-cols-2">
         <Field label="연결할 플롯 (선택)">
           <Select value={plotId} onChange={(e) => setPlotId(e.target.value)}>

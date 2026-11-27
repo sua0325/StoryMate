@@ -9,7 +9,7 @@ export default function CharacterCard({ c }: { c: CardChar }) {
   const lightness = 28 + (tone % 5);
   return (
     <Link href={`/characters/${c.id}`} className="group block min-w-0">
-      <div className="relative aspect-[3/3.2] w-full overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900 transition group-hover:border-violet-500">
+      <div className="relative aspect-[3/3.2] w-full overflow-hidden rounded-2xl border border-zinc-700 bg-zinc-900 transition group-hover:border-brand-accent">
         {c.imageUrl ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={c.imageUrl} alt={c.name} className="h-full w-full object-cover transition group-hover:scale-105" />
@@ -22,7 +22,7 @@ export default function CharacterCard({ c }: { c: CardChar }) {
       </div>
       <div className="space-y-1 px-1 pt-1 pb-1">
         <div className="truncate text-base font-semibold text-zinc-100 sm:text-lg">{c.name}</div>
-        <div className="whitespace-pre-wrap wrap-anywhere text-xs font-medium text-violet-300">{c.tagline}</div>
+        <div className="whitespace-pre-wrap wrap-anywhere text-xs font-medium text-brand-accent">{c.tagline}</div>
         <div className="line-clamp-2 min-h-8 text-xs leading-4 text-zinc-400">{p.personality || p.background || ""}</div>
       </div>
     </Link>

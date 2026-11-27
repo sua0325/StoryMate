@@ -72,7 +72,7 @@ export default function WorldEditor({ id, initial }: { id?: string; initial: { n
         <TextArea rows={3} value={idea} onChange={(e) => setIdea(e.target.value)} placeholder="예: 바다가 말라 버린 뒤 사막 위를 떠다니는 배에서 사는 사람들" />
         <Btn onClick={() => ai(false)} disabled={aiBusy}>{aiBusy ? "AI가 만드는 중…" : "AI로 초안 생성"}</Btn>
         {hasContent && (
-          <div className="space-y-2 border-t border-zinc-800 pt-3">
+          <div className="space-y-2 border-t border-zinc-700 pt-3">
             <TextInput value={instruction} onChange={(e) => setInstruction(e.target.value)} placeholder="AI에게 수정 요청: 예) 마법 체계를 더 자세히" />
             <Btn variant="ghost" onClick={() => ai(true)} disabled={aiBusy}>AI에게 수정 요청</Btn>
           </div>

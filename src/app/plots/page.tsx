@@ -13,7 +13,7 @@ export default async function Plots() {
       <div className="flex flex-wrap items-center justify-between gap-2">
         <h1 className="text-xl font-bold">내 플롯</h1>
         <div className="flex gap-2 text-sm">
-          <Link href="/plots/new?kind=storychat" className="rounded-lg bg-violet-600 px-3 py-2 hover:bg-violet-500">AI와 스토리챗 플롯</Link>
+          <Link href="/plots/new?kind=storychat" className="rounded-lg bg-brand-fill text-white px-3 py-2 hover:bg-brand-hover">AI와 스토리챗 플롯</Link>
           <Link href="/plots/new?kind=plot" className="rounded-lg border border-zinc-700 px-3 py-2 hover:bg-zinc-800">플롯 직접 설계</Link>
         </div>
       </div>
@@ -22,7 +22,7 @@ export default async function Plots() {
       ) : (
         <div className="grid gap-3 sm:grid-cols-2">
           {plots.map((p) => (
-            <div key={p.id} className="flex flex-col justify-between rounded-2xl border border-zinc-800 bg-zinc-900 p-4">
+            <div key={p.id} className="flex flex-col justify-between rounded-2xl border border-zinc-700 bg-zinc-900 p-4">
               <Link href={`/plots/${p.id}`} className="space-y-1">
                 <span className="rounded-full bg-zinc-800 px-2 py-0.5 text-xs">{p.kind === "storychat" ? "스토리챗" : "플롯"}</span>
                 <div className="font-semibold">{p.title}</div>

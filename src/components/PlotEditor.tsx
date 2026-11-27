@@ -115,7 +115,7 @@ export default function PlotEditor({ id, initial, characters }: {
           <Btn onClick={() => ai(false)} disabled={aiBusy}>{aiBusy ? "AI가 만드는 중…" : "AI로 플롯 생성"}</Btn>
         </div>
         {hasContent && (
-          <div className="space-y-2 border-t border-zinc-800 pt-3">
+          <div className="space-y-2 border-t border-zinc-700 pt-3">
             <TextInput value={instruction} onChange={(e) => setInstruction(e.target.value)} placeholder="AI에게 수정 요청: 예) 결말을 비극으로, 갈등을 더 강하게" />
             <Btn variant="ghost" onClick={() => ai(true)} disabled={aiBusy}>AI에게 수정 요청</Btn>
           </div>

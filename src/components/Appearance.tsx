@@ -1,13 +1,10 @@
 "use client";
 
-import { useSyncExternalStore, type ReactNode } from "react";
+import { useEffect, useSyncExternalStore, type ReactNode } from "react";
+import { appearanceKey as key, applyAppearance, defaultAppearance, parseAppearance, themes, type Mode, type Theme } from "@/lib/appearance";
 import "./appearance.css";
 
-const themes = { purple: "스토리 퍼플", blue: "메신저 블루", yellow: "톡 옐로" } as const;
-type Theme = keyof typeof themes;
-type Mode = "light" | "dark";
-const key = "sm_appearance_v1";
-const defaults = () => "dark/purple";
+const defaults = () => defaultAppearance;
 let volatileSelection: string | null = null;
 
 function snapshot() {
@@ -31,30 +28,35 @@ function subscribe(update: () => void) {
 }
 
 function useAppearance(): { mode: Mode; theme: Theme } {
-  const saved = useSyncExternalStore(subscribe, snapshot, defaults);
-  const [mode, theme, ...extra] = saved.split("/");
-  if ((mode === "light" || mode === "dark") && theme && Object.hasOwn(themes, theme) && !extra.length) {
-    return { mode, theme: theme as Theme };
-  }
-  return { mode: "dark", theme: "purple" };
+  return parseAppearance(useSyncExternalStore(subscribe, snapshot, defaults));
 }
 
 function save(mode: Mode, theme: Theme) {
   const selection = mode + "/" + theme;
   try { localStorage.setItem(key, selection); volatileSelection = null; }
   catch { volatileSelection = selection; }
+  applyAppearance(selection);
   window.dispatchEvent(new Event(key));
 }
 
 export function AppearanceScope({ children, className = "" }: { children: ReactNode; className?: string }) {
-  const { mode, theme } = useAppearance();
-  return <div data-sm-mode={mode} data-chat-theme={theme} className={`sm-appearance ${className}`}>{children}</div>;
+  return <div className={`sm-appearance ${className}`}>{children}</div>;
+}
+
+export function RootAppearance() {
+  useEffect(() => {
+    const sync = () => applyAppearance(snapshot());
+    const unsubscribe = subscribe(sync);
+    sync();
+    return unsubscribe;
+  }, []);
+  return null;
 }
 
 export function AppearanceOptions() {
   const { mode, theme } = useAppearance();
   return (
-    <section className="rounded-2xl border border-zinc-800 bg-zinc-900 p-4">
+    <section className="rounded-2xl border border-zinc-700 bg-zinc-900 p-4">
       <h2 className="font-semibold">화면 및 테마</h2>
       <fieldset className="mt-4">
         <legend className="mb-2 text-sm font-medium">화면 모드</legend>
@@ -67,7 +69,7 @@ export function AppearanceOptions() {
           ))}
         </div>
       </fieldset>
-      <fieldset className="theme-picker mt-4 min-w-0 border-t border-zinc-800 pt-3">
+      <fieldset className="theme-picker mt-4 min-w-0 border-t border-zinc-700 pt-3">
         <legend className="float-left mb-2 w-full text-sm font-medium">채팅 테마</legend>
         <div className="theme-cards clear-both">
           {(Object.keys(themes) as Theme[]).map((value) => (

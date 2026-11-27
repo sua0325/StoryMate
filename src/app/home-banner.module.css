@@ -1,0 +1,43 @@
+.banner {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.artwork {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  container-type: size;
+  pointer-events: none;
+  background-color: #09090b;
+}
+
+.image,
+.artwork::after {
+  position: absolute;
+  inset: 0;
+}
+
+.image {
+  background: url("/home-banner.png") center / cover no-repeat;
+}
+
+.artwork::after {
+  content: "";
+  background: linear-gradient(90deg, rgb(9 9 11 / 94%), rgb(9 9 11 / 82%) 42%, rgb(9 9 11 / 25%));
+}
+
+/* The image is 3:1. Fade from its left edge into the empty space on wider banners. */
+@container (aspect-ratio > 3 / 1) {
+  .image {
+    --extra-width: calc(100% - 300cqh);
+    background-position: right center;
+    background-size: auto 100%;
+    mask-image: linear-gradient(
+      to right,
+      transparent var(--extra-width),
+      black calc(var(--extra-width) + min(5rem, var(--extra-width) / 2))
+    );
+  }
+}

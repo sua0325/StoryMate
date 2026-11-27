@@ -6,6 +6,7 @@ import { ensureSamples } from "@/lib/samples";
 import { GENRES } from "@/lib/fields";
 import CharacterCard from "@/components/CharacterCard";
 import Avatar from "@/components/Avatar";
+import styles from "./home-banner.module.css";
 
 export const dynamic = "force-dynamic";
 
@@ -38,7 +39,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ q
     <div className="overflow-x-auto pb-1">
       <div className="flex w-max min-w-full justify-center gap-2">
         {["", ...GENRES].map((g) => (
-          <Link key={g || "all"} href={chip(g)} className={`whitespace-nowrap rounded-full border px-3 py-1 text-sm ${genre === g ? "border-violet-500 bg-violet-600 text-white" : "border-zinc-700 text-zinc-300 hover:bg-zinc-800"}`}>
+          <Link key={g || "all"} href={chip(g)} className={`whitespace-nowrap rounded-full border px-3 py-1 text-sm ${genre === g ? "border-brand-active bg-brand-fill text-white" : "border-zinc-700 text-zinc-300 hover:bg-zinc-800"}`}>
             {g || "전체"}
           </Link>
         ))}
@@ -48,9 +49,9 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ q
 
   const search = (
     <form action="/" className="mx-auto flex w-full max-w-3xl gap-2">
-      <input name="q" defaultValue={q} placeholder="캐릭터 이름이나 소개로 검색" className="w-full rounded-xl border border-zinc-700 bg-zinc-900 px-4 py-2.5 text-sm placeholder:text-zinc-500 focus:border-violet-500 focus:outline-none" />
+      <input name="q" defaultValue={q} placeholder="캐릭터 이름이나 소개로 검색" className="w-full rounded-xl border border-zinc-700 bg-zinc-900 px-4 py-2.5 text-sm placeholder:text-zinc-500 focus:border-brand-accent focus:outline-none" />
       {genre && <input type="hidden" name="genre" value={genre} />}
-      <button className="shrink-0 whitespace-nowrap rounded-xl bg-zinc-800 px-5 text-sm hover:bg-zinc-700">검색</button>
+      <button className="shrink-0 whitespace-nowrap rounded-xl bg-zinc-800 px-5 text-sm hover:bg-zinc-900">검색</button>
     </form>
   );
 
@@ -61,7 +62,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ q
         <div className="mx-auto w-full max-w-4xl space-y-3">{search}{chips}</div>
         <h2 className="text-lg font-semibold">검색 결과 {found.length}명</h2>
         {found.length ? <Grid>{found.map((c) => <CharacterCard key={c.id} c={c} />)}</Grid> : (
-          <p className="rounded-2xl border border-dashed border-zinc-700 p-8 text-center text-zinc-400">조건에 맞는 캐릭터가 없습니다. <Link className="text-violet-400" href="/characters/new">직접 만들어 보세요</Link></p>
+          <p className="rounded-2xl border border-dashed border-zinc-700 p-8 text-center text-zinc-400">조건에 맞는 캐릭터가 없습니다. <Link className="text-brand-accent" href="/characters/new">직접 만들어 보세요</Link></p>
         )}
       </div>
     );
@@ -78,11 +79,14 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ q
 
   return (
     <div className="space-y-8 px-4 sm:px-8 lg:px-12">
-      <section className="rounded-3xl border border-zinc-800 bg-cover bg-center p-6 sm:p-10" style={{ backgroundImage: "linear-gradient(90deg, rgba(9, 9, 11, 0.94) 0%, rgba(9, 9, 11, 0.82) 42%, rgba(9, 9, 11, 0.25) 100%), url('/home-banner.png')" }}>
-        <h1 className="text-2xl font-bold sm:text-3xl">나만의 캐릭터와, 끝나지 않는 이야기</h1>
-        <p className="mt-2 max-w-xl text-sm text-zinc-300">캐릭터와 세계관을 만들고, 플롯을 설계하고, 나만의 이야기를 써내려가요.</p>
+      <section className={`${styles.banner} rounded-3xl border border-zinc-700 p-6 sm:p-10`}>
+        <div aria-hidden="true" className={styles.artwork}>
+          <div className={styles.image} />
+        </div>
+        <h1 className="text-2xl font-bold text-white sm:text-3xl">나만의 캐릭터와, 끝나지 않는 이야기</h1>
+        <p className="mt-2 max-w-xl text-sm text-white/90">캐릭터와 세계관을 만들고, 플롯을 설계하고, 나만의 이야기를 써내려가요.</p>
         <div className="mt-5 flex flex-wrap gap-2">
-          <Link href="/characters/new" className="rounded-xl bg-violet-600 px-4 py-2.5 text-sm font-medium hover:bg-violet-500">캐릭터 만들기</Link>
+          <Link href="/characters/new" className="rounded-xl bg-brand-fill text-white px-4 py-2.5 text-sm font-medium hover:bg-brand-hover">캐릭터 만들기</Link>
         </div>
       </section>
 
@@ -106,7 +110,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<{ q
       <section className="space-y-3">
         <h2 className="text-lg font-semibold">내 캐릭터</h2>
         {mine.length ? <Grid>{mine.map((c) => <CharacterCard key={c.id} c={c} />)}</Grid> : (
-          <p className="rounded-2xl border border-dashed border-zinc-700 p-8 text-center text-zinc-400">아직 만든 캐릭터가 없습니다. <Link className="text-violet-400" href="/characters/new">첫 캐릭터를 만들어 보세요</Link></p>
+          <p className="rounded-2xl border border-dashed border-zinc-700 p-8 text-center text-zinc-400">아직 만든 캐릭터가 없습니다. <Link className="text-brand-accent" href="/characters/new">첫 캐릭터를 만들어 보세요</Link></p>
         )}
       </section>
       <section className="space-y-3"><h2 className="text-lg font-semibold">추천 캐릭터</h2><Grid>{recommended.map((c) => <CharacterCard key={c.id} c={c} />)}</Grid></section>

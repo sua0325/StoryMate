@@ -19,7 +19,7 @@ export default async function ChatList() {
     <AppearanceScope className="recent-chat-page mx-auto max-w-2xl space-y-4">
       <h1 className="text-xl font-bold">최근 대화</h1>
       {convs.length === 0 ? (
-        <p className="rounded-2xl border border-dashed border-zinc-700 p-10 text-center text-zinc-400">아직 대화가 없습니다. <Link href="/" className="text-violet-400">캐릭터를 골라 대화를 시작해 보세요</Link></p>
+        <p className="rounded-2xl border border-dashed border-zinc-700 p-10 text-center text-zinc-400">아직 대화가 없습니다. <Link href="/" className="text-brand-accent">캐릭터를 골라 대화를 시작해 보세요</Link></p>
       ) : (
         <RecentChatList>
           {convs.map((c) => {

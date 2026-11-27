@@ -7,10 +7,10 @@ export default function SignupPage() {
   const [message, setMessage] = useState("");
   return (
     <main className="auth-page mx-auto flex min-h-[calc(100dvh-3rem)] max-w-md items-center px-4 py-12">
-      <section className="w-full rounded-3xl border border-zinc-800 bg-zinc-900/80 p-7 shadow-2xl shadow-violet-950/20 sm:p-9">
+      <section className="w-full rounded-3xl border border-zinc-700 bg-zinc-900/80 p-7 shadow-2xl shadow-brand-shadow/20 sm:p-9">
         <Link
           href="/"
-          className="text-sm font-semibold tracking-wide text-violet-400"
+          className="text-sm font-semibold tracking-wide text-brand-wordmark"
         >
           STORYMATE
         </Link>
@@ -32,7 +32,7 @@ export default function SignupPage() {
               required
               autoComplete="name"
               placeholder="어떻게 불러드릴까요?"
-              className="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-4 py-3 text-white outline-none transition placeholder:text-zinc-600 focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20"
+              className="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-4 py-3 text-zinc-100 outline-none transition placeholder:text-zinc-600 focus:border-brand-accent focus:ring-2 focus:ring-brand-accent/20"
             />
           </label>
           <label className="block space-y-2 text-sm font-medium">
@@ -42,7 +42,7 @@ export default function SignupPage() {
               required
               autoComplete="email"
               placeholder="name@example.com"
-              className="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-4 py-3 text-white outline-none transition placeholder:text-zinc-600 focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20"
+              className="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-4 py-3 text-zinc-100 outline-none transition placeholder:text-zinc-600 focus:border-brand-accent focus:ring-2 focus:ring-brand-accent/20"
             />
           </label>
           <label className="block space-y-2 text-sm font-medium">
@@ -53,10 +53,10 @@ export default function SignupPage() {
               minLength={8}
               autoComplete="new-password"
               placeholder="8자 이상 입력하세요"
-              className="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-4 py-3 text-white outline-none transition placeholder:text-zinc-600 focus:border-violet-500 focus:ring-2 focus:ring-violet-500/20"
+              className="w-full rounded-xl border border-zinc-700 bg-zinc-950 px-4 py-3 text-zinc-100 outline-none transition placeholder:text-zinc-600 focus:border-brand-accent focus:ring-2 focus:ring-brand-accent/20"
             />
           </label>
-          <button className="w-full rounded-xl bg-violet-600 px-4 py-3 font-semibold transition hover:bg-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-400 focus:ring-offset-2 focus:ring-offset-zinc-900">
+          <button className="w-full rounded-xl bg-brand-fill text-white px-4 py-3 font-semibold transition hover:bg-brand-hover focus:outline-none focus:ring-2 focus:ring-brand-accent focus:ring-offset-2 focus:ring-offset-zinc-900">
             계정 만들기
           </button>
           {message && (
@@ -72,7 +72,7 @@ export default function SignupPage() {
           이미 계정이 있으신가요?{" "}
           <Link
             href="/login"
-            className="font-medium text-violet-400 hover:text-violet-300"
+            className="font-medium text-brand-accent hover:text-brand-accent-hover"
           >
             로그인
           </Link>
