@@ -155,7 +155,13 @@ export default function ChatClient({ conversationId, initialTitle, character, pl
         const text = acc.replace(/\n?\[\[ERROR:[\s\S]*?\]\]/, "");
         if (text) got = true;
         setMessages((m) => m.map((x) => (x.id === aiId ? { ...x, content: text } : x)));
-        if (err) { setError(err[1]); failed = true; }
+        if (err) {
+          const message = err[1];
+          setError(message.startsWith("AI 요청 실패 (429)")
+            ? "지금은 AI 답변을 생성할 수 없어요. 시간 여유를 두고 다시 시도해 주세요."
+            : message);
+          failed = true;
+        }
       }
       router.refresh();
     } catch (e) {
