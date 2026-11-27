@@ -26,9 +26,6 @@ export async function POST(req: Request) {
     : null;
 
   await prisma.message.create({ data: { conversationId, role: "user", content } });
-  if (conv.title === "새 대화") {
-    await prisma.conversation.update({ where: { id: conversationId }, data: { title: content.replace(/\s+/g, " ").slice(0, 24) } });
-  }
   const [history, memories] = await Promise.all([
     prisma.message.findMany({ where: { conversationId }, orderBy: { createdAt: "asc" } }),
     prisma.memoryEntry.findMany({ where: { conversationId }, orderBy: [{ turn: "asc" }, { createdAt: "asc" }] }),

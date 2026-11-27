@@ -26,6 +26,7 @@ export const POST = (req: Request) =>
     const conv = await prisma.conversation.create({
       data: {
         userId: user.id, characterId: ch.id, plotId: plot?.id ?? null, worldId: validWorld,
+        title: ch.name,
         sceneState: firstScene || null,
         messages: { create: [{ role: "assistant", content: firstScene ? `*${firstScene}*\n\n${greeting}` : greeting }] },
       },

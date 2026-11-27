@@ -157,7 +157,6 @@ export default function ChatClient({ conversationId, initialTitle, character, pl
         setMessages((m) => m.map((x) => (x.id === aiId ? { ...x, content: text } : x)));
         if (err) { setError(err[1]); failed = true; }
       }
-      if (title === "새 대화") setTitle(content.replace(/\s+/g, " ").slice(0, 24));
       router.refresh();
     } catch (e) {
       failed = true;
