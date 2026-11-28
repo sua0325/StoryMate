@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useId, useState } from "react";
 import { api } from "@/lib/client";
 import { MEM_FIELDS, type Memory } from "@/lib/memoryTypes";
 import { Btn, inputCls } from "./FormBits";
@@ -18,7 +18,7 @@ function Form({ initial, busy, onSave, onCancel }: { initial: Draft; busy: boole
   const [v, setV] = useState<Draft>(initial);
   const set = (k: keyof Draft, val: string | boolean) => setV((p) => ({ ...p, [k]: val }));
   return (
-    <div className="space-y-2 rounded-xl border border-violet-500/40 bg-zinc-900 p-3 text-xs">
+    <div className="space-y-2 rounded-xl border border-brand-accent/40 bg-zinc-900 p-3 text-xs">
       {MEM_FIELDS.map(([k, label]) => (
         <label key={k} className="block">
           <span className="text-zinc-400">{label}{k === "what" ? " *" : ""}</span>
@@ -59,6 +59,7 @@ export default function MemoryPanel({ mode, conversationId, memories, setMemorie
   const [busy, setBusy] = useState(false);
   const [page, setPage] = useState(1);
   const [expandedId, setExpandedId] = useState<string | null>(null);
+  const regenerateDescriptionId = useId();
   const sorted = [...memories].sort((a, b) => a.turn - b.turn);
   const events = sorted.filter((m) => m.isMajor);
   const pageCount = Math.max(1, Math.ceil(sorted.length / PAGE_SIZE));
@@ -109,7 +110,7 @@ export default function MemoryPanel({ mode, conversationId, memories, setMemorie
 
   const actions = (m: Memory) => (
     <span className="flex shrink-0 gap-1 text-zinc-400">
-      <button type="button" title="수정" aria-label="수정" onClick={() => setEditing(m.id)} className="grid size-6 place-items-center rounded hover:text-violet-300">✎</button>
+      <button type="button" title="수정" aria-label="수정" onClick={() => setEditing(m.id)} className="grid size-6 place-items-center rounded hover:text-brand-accent-hover">✎</button>
       <button type="button" title="삭제" aria-label="삭제" onClick={() => remove(m.id)} className="grid size-6 place-items-center rounded hover:text-rose-400">🗑</button>
     </span>
   );
@@ -117,7 +118,7 @@ export default function MemoryPanel({ mode, conversationId, memories, setMemorie
   if (mode === "timeline") {
     return (
       <div className="space-y-3 p-4">
-        <p className="rounded-lg border border-violet-500/30 bg-violet-950/20 p-2.5 text-[11px] text-violet-300/90">
+        <p className="rounded-lg border border-brand-accent/30 bg-zinc-800/20 p-2.5 text-[11px] text-brand-accent/90">
           이야기의 흐름을 바꾼 주요 사건이 시간순으로 쌓입니다. AI가 판단해 자동으로 추가하고, 직접 추가하거나 5W1H 카드에서 &quot;주요 사건&quot;으로 표시해도 됩니다.
         </p>
         {editing === "new" ? (
@@ -126,14 +127,14 @@ export default function MemoryPanel({ mode, conversationId, memories, setMemorie
           <Btn variant="ghost" onClick={() => setEditing("new")} className="w-full py-1.5 text-xs">+ 주요 사건 직접 추가</Btn>
         )}
         {events.length === 0 && <p className="py-4 text-center text-xs text-zinc-500">아직 기록된 주요 사건이 없습니다.</p>}
-        <div className="relative ml-3 space-y-3 border-l-2 border-violet-900/50 pl-4">
+        <div className="relative ml-3 space-y-3 border-l-2 border-zinc-700/50 pl-4">
           {events.map((m) => (
             <div key={m.id} className="relative">
               <span className="absolute -left-[23px] top-2 h-2.5 w-2.5 rounded-full bg-pink-500 ring-4 ring-zinc-950" />
               {editing === m.id ? (
                 <Form initial={toDraft(m)} busy={busy} onSave={(d) => update(m.id, d)} onCancel={() => setEditing(null)} />
               ) : (
-                <div className="rounded-lg border border-zinc-800 bg-zinc-900/60 p-2.5 text-xs">
+                <div className="rounded-lg border border-zinc-700 bg-zinc-900/60 p-2.5 text-xs">
                   <div className="mb-0.5 flex items-start justify-between gap-2">
                     <div className="min-w-0 font-bold text-pink-300 [overflow-wrap:anywhere]">[Turn {m.turn}] {m.eventTitle}</div>
                     {actions(m)}
@@ -150,19 +151,20 @@ export default function MemoryPanel({ mode, conversationId, memories, setMemorie
 
   return (
     <div className="@container space-y-3 p-4">
-      <div className="rounded-lg border border-violet-500/30 bg-violet-950/20 p-2.5 text-xs text-violet-300">
-        <p className="mb-1 font-semibold">🛡 환각 방지 가이드레일</p>
-        <p className="text-[11px] text-violet-300/80">AI가 잘못 적은 기억은 수정하거나 삭제하세요. 여기 있는 기록은 다음 응답부터 AI가 반드시 지켜야 할 사실로 쓰입니다.</p>
+      <div className="rounded-lg border border-brand-accent/30 bg-zinc-800/20 p-2.5 text-xs text-brand-accent">
+        <p className="mb-1 font-semibold">🛡 캐릭터가 기억하는 내용이에요</p>
+        <p className="text-[11px] text-brand-accent/80">AI는 이 기록을 참고해 대화를 이어가요. 실제 대화와 다르게 적힌 기억은 수정하거나 삭제할 수 있어요.</p>
       </div>
 
       <label className="flex items-center gap-2 text-xs text-zinc-300">
-        <input type="checkbox" checked={auto} onChange={(e) => onAuto(e.target.checked)} /> 대화할 때마다 5W1H 자동 정리
+        <input type="checkbox" checked={auto} onChange={(e) => onAuto(e.target.checked)} /> 대화할 때마다 기억 자동 정리
       </label>
       <div className="flex gap-2">
-        <Btn variant="ghost" onClick={() => setEditing("new")} className="flex-1 py-1.5 text-xs">+ 기억 직접 추가</Btn>
-        <Btn variant="ghost" onClick={onRegenerate} disabled={extracting} className="flex-1 py-1.5 text-xs">{extracting ? "정리 중…" : "마지막 턴 다시 정리"}</Btn>
+        <Btn variant="ghost" onClick={() => setEditing("new")} className="flex-1 py-1.5 text-xs">기억 추가</Btn>
+        <Btn variant="ghost" onClick={onRegenerate} disabled={extracting} aria-describedby={regenerateDescriptionId} className="flex-1 py-1.5 text-xs">{extracting ? "정리 중…" : "기억 갱신"}</Btn>
       </div>
-      {extracting && <p className="animate-pulse text-xs text-violet-300">5W1H 기억을 정리하는 중…</p>}
+      <span id={regenerateDescriptionId} hidden>가장 최근 한 차례의 대화만 다시 정리해요.</span>
+      {extracting && <p className="animate-pulse text-xs text-brand-accent">5W1H 기억을 정리하는 중…</p>}
 
       {editing === "new" && <Form initial={blank()} busy={busy} onSave={add} onCancel={() => setEditing(null)} />}
       {sorted.length === 0 && editing !== "new" && <p className="py-4 text-center text-xs text-zinc-500">아직 기억이 없습니다. 대화를 시작하면 턴마다 자동으로 정리됩니다.</p>}
@@ -171,7 +173,7 @@ export default function MemoryPanel({ mode, conversationId, memories, setMemorie
         const expanded = expandedId === m.id;
         const detailsId = `memory-details-${m.id}`;
         return (
-          <div key={m.id} className={`rounded-xl border border-zinc-800 ${expanded ? "bg-[color-mix(in_srgb,var(--link)_8%,var(--panel))]" : "bg-zinc-900/80"}`}>
+          <div key={m.id} className={`rounded-xl border border-zinc-700 ${expanded ? "bg-[color-mix(in_srgb,var(--link)_8%,var(--panel))]" : "bg-zinc-900/80"}`}>
             <button
               type="button"
               aria-expanded={expanded}

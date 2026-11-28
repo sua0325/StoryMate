@@ -13,4 +13,3 @@ export const POST = () =>
     }
     return NextResponse.json({ ok: true });
   });
-  

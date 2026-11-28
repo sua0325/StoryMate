@@ -1,12 +1,93 @@
 @import "tailwindcss";
 
-html {
+@theme {
+  --color-brand-fill: var(--deep-burgundy);
+  --color-brand-hover: var(--rose-burgundy);
+  --color-brand-active: var(--rose-burgundy);
+  --color-brand-accent: var(--brand-ink);
+  --color-brand-accent-hover: var(--brand-hover-ink);
+  --color-brand-wordmark: var(--brand-ink);
+  --color-brand-shadow: var(--deep-burgundy);
+}
+
+:root {
+  --deep-burgundy: #790D32;
+  --muted-burgundy: #88405C;
+  --rose-burgundy: #AD315A;
+  --soft-rose: #E681A6;
+  --midnight-black: #0D0D0F;
+  --rose-white: #FAF7F8;
+
+  --screen: var(--midnight-black);
+  --panel: #18181b;
+  --raised: #303036;
+  --ink: #f4f4f5;
+  --muted: #b4b4bf;
+  --line: #797982;
+  --danger: #fda4af;
+  --danger-surface: #421c25;
+  --success: #6ee7b7;
+  --warning: #fde68a;
+  --warning-line: #a16207;
+  --warning-surface: #35240b;
+  --brand-ink: var(--soft-rose);
+  --brand-hover-ink: color-mix(in srgb, var(--soft-rose) 75%, white);
   color-scheme: dark;
 }
+
+:root[data-sm-mode="light"] {
+  --screen: var(--rose-white);
+  --panel: #fff;
+  --raised: #ece9eb;
+  --ink: #24242d;
+  --muted: #57545e;
+  --line: #87828c;
+  --danger: #902139;
+  --danger-surface: #fce8ec;
+  --success: #086346;
+  --warning: #713f12;
+  --warning-line: #a16207;
+  --warning-surface: #fef3c7;
+  --brand-ink: var(--deep-burgundy);
+  --brand-hover-ink: var(--rose-burgundy);
+  color-scheme: light;
+}
+
+/* Existing neutral utilities follow the root mode across all routes. */
+:root {
+  --color-zinc-950: var(--screen);
+  --color-zinc-900: var(--panel);
+  --color-zinc-800: var(--raised);
+  --color-zinc-700: var(--line);
+  --color-zinc-600: var(--muted);
+  --color-zinc-500: var(--muted);
+  --color-zinc-400: var(--muted);
+  --color-zinc-300: var(--ink);
+  --color-zinc-200: var(--ink);
+  --color-zinc-100: var(--ink);
+  --color-red-950: var(--danger-surface);
+  --color-red-400: var(--danger);
+  --color-red-300: var(--danger);
+  --color-rose-400: var(--danger);
+  --color-emerald-400: var(--success);
+  --color-amber-950: var(--warning-surface);
+  --color-amber-800: var(--warning-line);
+  --color-amber-200: var(--warning);
+  accent-color: var(--brand-ink);
+}
+
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--brand-ink);
+    outline-offset: 2px;
+  }
+}
+
 body {
-  background: #09090b;
-  color: #f4f4f5;
+  background: var(--screen);
+  color: var(--ink);
   font-family:
+    var(--font-pretendard, system-ui),
     system-ui,
     -apple-system,
     "Segoe UI",
@@ -29,9 +110,9 @@ body:has(.auth-page) > header {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(139, 92, 246, 0.35);
+  background: var(--rose-burgundy);
   border-radius: 4px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(139, 92, 246, 0.6);
+  background: var(--brand-ink);
 }

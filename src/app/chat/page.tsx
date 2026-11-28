@@ -19,24 +19,29 @@ export default async function ChatList() {
     <AppearanceScope className="recent-chat-page mx-auto max-w-2xl space-y-4">
       <h1 className="text-xl font-bold">최근 대화</h1>
       {convs.length === 0 ? (
-        <p className="rounded-2xl border border-dashed border-zinc-700 p-10 text-center text-zinc-400">아직 대화가 없습니다. <Link href="/" className="text-violet-400">캐릭터를 골라 대화를 시작해 보세요</Link></p>
+        <p className="rounded-2xl border border-dashed border-zinc-700 p-10 text-center text-zinc-400">아직 대화가 없습니다. <Link href="/" className="text-brand-accent">캐릭터를 골라 대화를 시작해 보세요</Link></p>
       ) : (
         <RecentChatList>
           {convs.map((c) => {
             const preview = c.messages[0]?.content.replace(/\*/g, "").trim();
+            const showCharacter = c.title !== c.character.name;
             return (
               <li key={c.id} className="relative flex items-center gap-2 pr-3 after:pointer-events-none after:absolute after:right-0 after:bottom-0 after:left-[calc(48px+1.5rem)] after:h-px after:bg-zinc-700/60 last:after:hidden hover:bg-zinc-800/40">
                 <Link href={`/chat/${c.id}`} className="relative flex min-w-0 flex-1 items-center gap-3 py-2.5 pl-3 focus-visible:z-10">
                   <Avatar name={c.character.name} imageUrl={c.character.imageUrl} size={48} />
                   <div className="min-w-0 flex-1 space-y-0.5">
                     <div className="flex items-baseline justify-between gap-2">
-                      <span className="min-w-0 truncate text-sm font-semibold text-zinc-100">{c.title}</span>
+                      <span className="min-w-0 truncate text-base font-semibold text-zinc-100">{c.title}</span>
                       <RecentChatTime dateTime={c.updatedAt.toISOString()} />
                     </div>
-                    <div className="truncate text-xs text-zinc-400">
-                      <span className="text-[var(--link)]">{c.character.name}</span>{c.plot ? ` · ${c.plot.title}` : ""}
-                    </div>
                     {preview && <div className="truncate text-xs text-zinc-400">{preview}</div>}
+                    {(showCharacter || c.plot) && (
+                      <div className="flex items-baseline gap-1 text-xs text-zinc-400">
+                        {showCharacter && <span className="truncate text-brand-accent">{c.character.name}</span>}
+                        {showCharacter && c.plot && <span aria-hidden="true">·</span>}
+                        {c.plot && <span className="truncate">{c.plot.title}</span>}
+                      </div>
+                    )}
                   </div>
                 </Link>
                 <DeleteButton

@@ -13,4 +13,3 @@ export const GET = () =>
     const user = await ensureAppUser(data.user);
     return NextResponse.json({ user });
   });
-  

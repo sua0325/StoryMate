@@ -40,7 +40,7 @@ export function RecentChatTime({ dateTime }: { dateTime: string }) {
   const exact = (now === null ? seoulExactTime : localExactTime).format(date);
 
   return (
-    <time dateTime={dateTime} title={exact} className="shrink-0 whitespace-nowrap text-right text-[11px] text-zinc-500">
+    <time dateTime={dateTime} title={exact} className="shrink-0 whitespace-nowrap text-right text-[11px] text-brand-accent">
       {now === null ? seoulShortTime.format(date) : formatRelativeTime(date, new Date(now))}
       <span className="sr-only"> ({exact})</span>
     </time>
