@@ -1,22 +1,25 @@
+export const MAX_MANUAL_MEMORY = 150;
+
+export type EventStatus = "occurred" | "scheduled" | "uncertain";
+
 export type Memory = {
   id: string;
   turn: number;
-  who: string;
-  time: string;
-  place: string;
-  what: string;
-  why: string;
-  how: string;
+  text: string;
+  origin: "manual" | "auto";
   isMajor: boolean;
-  eventTitle: string;
-  eventDesc: string;
+  createdStoryDay: number | null;
+  eventStoryDay: number | null;
+  originalTimeExpression: string | null;
+  eventStatus: EventStatus | null;
 };
 
-export const MEM_FIELDS = [
-  ["who", "누가"],
-  ["time", "언제"],
-  ["place", "어디서"],
-  ["what", "무엇을"],
-  ["why", "왜"],
-  ["how", "어떻게"],
-] as const;
+export type RetrievalMetrics = {
+  seconds: number;
+  embeddingCalls: number;
+  planningCalls: number;
+  queryCount: number;
+  retrievedCount: number;
+  contextCharacters: number;
+  status: "empty" | "vector" | "lexical";
+};

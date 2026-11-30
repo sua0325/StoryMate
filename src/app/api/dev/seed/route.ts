@@ -1,11 +1,17 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/db";
-import { getUserId } from "@/lib/auth";
+import { AuthError, getUserId } from "@/lib/auth";
 
 // 개발용: 샘플 캐릭터와 대화를 만들고 채팅 화면으로 이동
 export async function GET(req: Request) {
   if (process.env.NODE_ENV === "production") return new Response("Not found", { status: 404 });
-  const userId = await getUserId();
+  let userId: string;
+  try {
+    userId = await getUserId();
+  } catch (error) {
+    if (error instanceof AuthError) return new Response(error.message, { status: 401 });
+    throw error;
+  }
 
   let character = await prisma.character.findFirst({ where: { ownerId: null, name: "하린" } });
   if (!character) {

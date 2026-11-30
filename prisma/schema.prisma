@@ -4,11 +4,13 @@ generator client {
 
 datasource db {
   provider = "postgresql"
-  url      = env("DATABASE_URL")
+  url      = env("STORYMATE_V2_DATABASE_URL")
+  schemas  = ["storymate_db"]
 }
 
 model User {
   id            String         @id @default(cuid())
+  authId        String?        @unique
   email         String         @unique
   name          String?
   createdAt     DateTime       @default(now())
@@ -16,6 +18,7 @@ model User {
   worlds        WorldSetting[]
   plots         StoryPlot[]
   conversations Conversation[]
+  @@schema("storymate_db")
 }
 
 model Character {
@@ -38,6 +41,7 @@ model Character {
 
   @@index([ownerId])
   @@index([isPublic, genre])
+  @@schema("storymate_db")
 }
 
 model WorldSetting {
@@ -52,6 +56,7 @@ model WorldSetting {
   updatedAt     DateTime       @updatedAt
 
   @@index([ownerId])
+  @@schema("storymate_db")
 }
 
 model StoryPlot {
@@ -68,6 +73,7 @@ model StoryPlot {
   updatedAt     DateTime        @updatedAt
 
   @@index([ownerId])
+  @@schema("storymate_db")
 }
 
 model PlotCharacter {
@@ -78,6 +84,7 @@ model PlotCharacter {
   character   Character @relation(fields: [characterId], references: [id], onDelete: Cascade)
 
   @@id([plotId, characterId])
+  @@schema("storymate_db")
 }
 
 model Conversation {
@@ -92,6 +99,7 @@ model Conversation {
   world       WorldSetting? @relation(fields: [worldId], references: [id], onDelete: SetNull)
   title       String        @default("새 대화")
   sceneState  String?
+  storyDay    Int @default(0) @map("story_day")
   messages    Message[]
   memories    MemoryEntry[]
   createdAt   DateTime      @default(now())
@@ -99,6 +107,7 @@ model Conversation {
 
   @@index([userId, updatedAt])
   @@index([characterId])
+  @@schema("storymate_db")
 }
 
 model Message {
@@ -109,27 +118,39 @@ model Message {
   content        String
   createdAt      DateTime     @default(now())
 
+  generationUsage Json? // 응답 생성 API가 보고한 실제 토큰 사용량임.
+  generationSeconds Float? // 모델 응답 스트림이 완료되기까지 걸린 서버 측 시간(초)임.
+
+  storyDay Int? @map("story_day")
+  storyTime Json? @map("story_time")
+  memoryProcessed  Boolean @default(false)
+  memoryExtraction Json?
+  memoryRetrieval  Json?
+
   @@index([conversationId, createdAt])
+  @@schema("storymate_db")
 }
 
-// 턴별 5W1H 기억 + 주요 사건(타임라인). 대화 프롬프트에 반영된다.
 model MemoryEntry {
   id             String       @id @default(cuid())
   conversationId String
   conversation   Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
   messageId      String?      @unique
   turn           Int
-  who            String       @default("")
-  time           String       @default("")
-  place          String       @default("")
-  what           String       @default("")
-  why            String       @default("")
-  how            String       @default("")
+  text           String
+  origin         String       @default("auto")
   isMajor        Boolean      @default(false)
-  eventTitle     String       @default("")
-  eventDesc      String       @default("")
+  protected      Boolean      @default(false)
+  sourceTurns    Int[]
+  metadata       Json
+  createdStoryDay Int? @map("created_story_day")
+  eventStoryDay Int? @map("event_story_day")
+  originalTimeExpression String? @map("original_time_expression")
+  eventStatus String? @map("event_status")
+  embedding      Unsupported("extensions.vector(1536)")?
   createdAt      DateTime     @default(now())
   updatedAt      DateTime     @updatedAt
 
   @@index([conversationId, turn])
+  @@schema("storymate_db")
 }

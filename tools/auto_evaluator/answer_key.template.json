@@ -1,0 +1,64 @@
+{
+  "initial_db": [
+    {
+      "db_memory": "",
+      "question": "",
+      "expected": ""
+    },
+    {
+      "db_memory": "",
+      "question": "",
+      "expected": ""
+    },
+    {
+      "db_memory": "",
+      "question": "",
+      "expected": ""
+    },
+    {
+      "db_memory": "",
+      "question": "",
+      "expected": ""
+    }
+  ],
+  "initial": [
+    {
+      "provided_turn": 1,
+      "user_chat": "",
+      "question": "",
+      "expected": ""
+    },
+    {
+      "provided_turn": 5,
+      "user_chat": "",
+      "question": "",
+      "expected": ""
+    },
+    {
+      "provided_turn": 10,
+      "user_chat": "",
+      "question": "",
+      "expected": ""
+    }
+  ],
+  "late": [
+    {
+      "provided_turn": 30,
+      "user_chat": "",
+      "question": "",
+      "expected": ""
+    },
+    {
+      "provided_turn": 35,
+      "user_chat": "",
+      "question": "",
+      "expected": ""
+    },
+    {
+      "provided_turn": 40,
+      "user_chat": "",
+      "question": "",
+      "expected": ""
+    }
+  ]
+}

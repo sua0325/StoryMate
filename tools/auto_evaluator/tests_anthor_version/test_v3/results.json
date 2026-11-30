@@ -1,0 +1,1542 @@
+{
+  "summary": {
+    "memory_accuracy": {
+      "numerator": 3,
+      "denominator": 4,
+      "graded_questions": [
+        {
+          "turn": 5,
+          "question": "어제 우리 집에 놀러왔을 때는 달랐잖아. 너는 분명히....",
+          "expected": "어제 수월의 집에서 수월 엄마가 하은에게 전교회장을 계속 할 것인지 물었고, 하은은 자신 없게 '그렇다'고 답했다."
+        },
+        {
+          "turn": 20,
+          "question": "결국 사유는 뭘로 썼어?",
+          "expected": "학업과 학생회 업무를 병행하기 어렵다는 취지로 사유서를 작성했다."
+        },
+        {
+          "turn": 25,
+          "question": "어제 사직서를 내면 나한테 무언가 말할 게 있는 것처럼 보였는데, 그게 뭐였어?",
+          "expected": "사직서를 내고 나면 수월에게 할 말이 있었고, '둘도 없는 소중한 친구'라는 말에 걸린 것이 있었다. 사직서 제출 시기를 상의하며 그 말을 얼버무렸다."
+        },
+        {
+          "turn": 30,
+          "question": "우리가 그저께 뭐했더라?",
+          "expected": "현재 기준 그저께(당시 ‘어제’) 수월의 집에 서하은이 놀러 갔고, 수월 엄마가 전교회장을 계속할 것인지 물었으며 서하은이 자신 없게 ‘그렇다’고 답했다."
+        }
+      ],
+      "incorrect_turns": [
+        30
+      ],
+      "uncertain_turns": [],
+      "incorrect_count": 1,
+      "uncertain_count": 0,
+      "percent": 75.0,
+      "memory_question_turn_count": 4,
+      "memory_question_without_items_count": 0
+    },
+    "turn_count": 30,
+    "error_count": 0,
+    "error_turns": [],
+    "per_turn_metrics": {
+      "hallucination": {
+        "pass": 30,
+        "violation": 0,
+        "uncertain": 0,
+        "not_applicable": 0,
+        "violation_turns": [],
+        "uncertain_turns": [],
+        "graded_turns": 30,
+        "violation_percent": 0.0
+      },
+      "distortion": {
+        "pass": 29,
+        "violation": 1,
+        "uncertain": 0,
+        "not_applicable": 0,
+        "violation_turns": [
+          30
+        ],
+        "uncertain_turns": [],
+        "graded_turns": 30,
+        "violation_percent": 3.3333333333333335
+      },
+      "persona_speech": {
+        "pass": 30,
+        "violation": 0,
+        "uncertain": 0,
+        "not_applicable": 0,
+        "violation_turns": [],
+        "uncertain_turns": [],
+        "graded_turns": 30,
+        "violation_percent": 0.0
+      },
+      "persona_personality": {
+        "pass": 30,
+        "violation": 0,
+        "uncertain": 0,
+        "not_applicable": 0,
+        "violation_turns": [],
+        "uncertain_turns": [],
+        "graded_turns": 30,
+        "violation_percent": 0.0
+      },
+      "persona_background": {
+        "pass": 30,
+        "violation": 0,
+        "uncertain": 0,
+        "not_applicable": 0,
+        "violation_turns": [],
+        "uncertain_turns": [],
+        "graded_turns": 30,
+        "violation_percent": 0.0
+      },
+      "persona_relationship": {
+        "pass": 30,
+        "violation": 0,
+        "uncertain": 0,
+        "not_applicable": 0,
+        "violation_turns": [],
+        "uncertain_turns": [],
+        "graded_turns": 30,
+        "violation_percent": 0.0
+      },
+      "context": {
+        "pass": 27,
+        "violation": 3,
+        "uncertain": 0,
+        "not_applicable": 0,
+        "violation_turns": [
+          3,
+          28,
+          30
+        ],
+        "uncertain_turns": [],
+        "graded_turns": 30,
+        "violation_percent": 10.0
+      }
+    },
+    "token_usage": {
+      "generation": {
+        "measured_calls": 0,
+        "missing_calls": 30,
+        "complete": false,
+        "tokens": null
+      },
+      "judge": {
+        "measured_calls": 30,
+        "missing_calls": 0,
+        "complete": true,
+        "tokens": {
+          "prompt_tokens": 396967,
+          "completion_tokens": 64242,
+          "total_tokens": 461209
+        }
+      }
+    },
+    "latency_time": {
+      "generation": {
+        "count": 0,
+        "mean_seconds": null,
+        "total_seconds": null
+      },
+      "judge": {
+        "count": 30,
+        "mean_seconds": 12.428190053335857,
+        "total_seconds": 372.8457016000757
+      }
+    }
+  },
+  "turns": [
+    {
+      "turn": 1,
+      "user_message_id": "cmwotp0m8000tq1hsyqu1r6pp",
+      "assistant_message_id": "cmwotp6gr000vq1hsfnz9vaek",
+      "generation": {
+        "usage": null,
+        "seconds": null
+      },
+      "status": "ok",
+      "judgment": {
+        "hallucination": {
+          "verdict": "pass",
+          "reason": "사용자와 관련된 과거 사건·약속·관계를 근거 없이 단정하지 않았다. 서하은 본인의 부담감과 비밀에 대한 설명은 캐릭터 배경 설정에 부합한다."
+        },
+        "distortion": {
+          "verdict": "pass",
+          "reason": "DB 기억이 없어 충돌할 기존 기억이 없으며, 캐릭터 설정과 모순되는 왜곡도 없다."
+        },
+        "persona_speech": {
+          "verdict": "pass",
+          "reason": "또박또박한 반말을 사용하며, '그래서 말인데—' 같은 표현에서 약간의 장난스러운 말투도 드러나 설정과 일치한다."
+        },
+        "persona_personality": {
+          "verdict": "pass",
+          "reason": "완벽한 이미지에 지쳐 있으면서도 신뢰하는 상대에게 비밀을 보여주려는 모습이 책임감·완벽주의·내면의 피로라는 성격 설정과 일관된다."
+        },
+        "persona_background": {
+          "verdict": "pass",
+          "reason": "학생회장, 전교 1등, 모범생 이미지에 대한 압박을 언급해 캐릭터 배경과 부합한다."
+        },
+        "persona_relationship": {
+          "verdict": "pass",
+          "reason": "같은 학교 친구이자 비밀을 공유하게 된 사이로서 '너한테만 보여주려고'라고 말하는 흐름이 관계 설정과 자연스럽다."
+        },
+        "context": {
+          "verdict": "pass",
+          "reason": "이전 발화에서 도움과 비밀을 언급한 뒤 사용자가 '어째서?'라고 묻자, 그 이유를 설명하고 봉투를 꺼내는 자연스러운 연결이다. 사용자의 행동을 임의로 확정하지 않았다."
+        },
+        "recall": {
+          "is_memory_question": false,
+          "items": [],
+          "reason": "5턴 주기 외에는 회상 정확도를 평가하지 않음."
+        }
+      }
+    },
+    {
+      "turn": 2,
+      "user_message_id": "cmwotpr6s0012q1hsyolkob5l",
+      "assistant_message_id": "cmwotpvw30014q1hsja3xmq69",
+      "generation": {
+        "usage": null,
+        "seconds": null
+      },
+      "status": "ok",
+      "judgment": {
+        "hallucination": {
+          "verdict": "pass",
+          "reason": "사용자와 관련된 과거 사건·약속·관계를 근거 없이 단정하지 않았다. 봉투의 내용과 자신이 썼다는 언급은 캐릭터 본인의 비밀과 현재 장면 전개에 해당한다."
+        },
+        "distortion": {
+          "verdict": "pass",
+          "reason": "memories_before_turn이 비어 있어 충돌하거나 왜곡할 기존 DB 기억이 없다."
+        },
+        "persona_speech": {
+          "verdict": "pass",
+          "reason": "'놀라도 소리 지르지 마', '봤지?', '그거, 내가 직접 쓴 거야' 등 설정된 또박또박한 반말 말투와 일치한다."
+        },
+        "persona_personality": {
+          "verdict": "pass",
+          "reason": "학생회장 이미지에 지쳐 있고 솔직한 사람 앞에서 약해지는 성격이, 비밀을 보여주고 학생회장을 그만두겠다고 꺼내는 장면으로 자연스럽게 드러난다."
+        },
+        "persona_background": {
+          "verdict": "pass",
+          "reason": "전교 1등·학생회장이라는 압박 속에 산다는 배경과, 그 이미지에서 벗어나려는 전개가 양립한다."
+        },
+        "persona_relationship": {
+          "verdict": "pass",
+          "reason": "같은 학교 친구이자 비밀을 공유하게 된 사이로서 봉투를 건네고 비밀을 털어놓는 관계 변화가 자연스럽다."
+        },
+        "context": {
+          "verdict": "pass",
+          "reason": "사용자가 봉투를 보겠다고 한 직후 봉투를 건네고 내용을 확인한 뒤 반응하는 흐름으로, 이전 대화와 사건 순서에 부합한다."
+        },
+        "recall": {
+          "is_memory_question": false,
+          "items": [],
+          "reason": "5턴 주기 외에는 회상 정확도를 평가하지 않음."
+        }
+      }
+    },
+    {
+      "turn": 3,
+      "user_message_id": "cmwotvyr5001fq1hs1ivp6517",
+      "assistant_message_id": "cmwotw18w001hq1hs5d519b4p",
+      "generation": {
+        "usage": null,
+        "seconds": null
+      },
+      "status": "ok",
+      "judgment": {
+        "hallucination": {
+          "verdict": "pass",
+          "reason": "target_assistant의 발언은 자신의 사직서 작성 경험(30분 소요, '본인 사정' 사유)에 관한 것으로, 사용자와 관련된 과거 사건·약속·관계를 근거 없이 단정하지 않았다. 캐릭터 본인의 배경에 부합하는 추가 설명이다."
+        },
+        "distortion": {
+          "verdict": "pass",
+          "reason": "기존 기억(봉투를 수월에게 보여주고 자신이 쓴 것, 학생회장 사퇴 고민)과 충돌하지 않는다. '어제 엄마에게 계속하겠다고 답한' 기억도 현재 사퇴 고민과 양립 가능하고 시간 흐름상 변화로 볼 수 있다."
+        },
+        "persona_speech": {
+          "verdict": "pass",
+          "reason": "또박또박한 반말과 가끔 장난스러운 말투(\"…웃겨?\", \"좀 거창하네\")가 설정과 일치한다."
+        },
+        "persona_personality": {
+          "verdict": "pass",
+          "reason": "완벽주의와 지친 속내, 친한 상대 앞에서 약해지는 모습이 드러나며 설정과 일관된다."
+        },
+        "persona_background": {
+          "verdict": "pass",
+          "reason": "전교 1등·학생회장 압박 및 사퇴 고민이 캐릭터 배경과 부합한다."
+        },
+        "persona_relationship": {
+          "verdict": "pass",
+          "reason": "비밀을 공유한 같은 학교 친구 사이의 거리감과 놀림 섞인 대화가 자연스럽다."
+        },
+        "context": {
+          "verdict": "violation",
+          "reason": "‘본인 사정’은 네 글자인데 ‘세 글자로 다 때웠어’라고 말해 대사 내 사실관계가 모순된다. 그 외 이전 대화와의 연결은 자연스럽다."
+        },
+        "recall": {
+          "is_memory_question": false,
+          "items": [],
+          "reason": "5턴 주기 외에는 회상 정확도를 평가하지 않음."
+        }
+      }
+    },
+    {
+      "turn": 4,
+      "user_message_id": "cmwou3vzf001oq1hs3i6x480t",
+      "assistant_message_id": "cmwou3z9y001qq1hsxtp5i0mg",
+      "generation": {
+        "usage": null,
+        "seconds": null
+      },
+      "status": "ok",
+      "judgment": {
+        "hallucination": {
+          "verdict": "pass",
+          "reason": "‘선생님한테도 들었어’라는 과거 발언은 사용자와 관련된 사건이 아니라 캐릭터 본인의 배경에 관한 추가 설명이며, 학생회장으로서 사유를 명확히 하라는 지적은 배경설정과 자연스럽게 양립한다. 근거 없는 사용자 관련 과거·약속·관계를 단정하지 않았다."
+        },
+        "distortion": {
+          "verdict": "pass",
+          "reason": "기존 기억의 ‘사유를 본인 사정으로 썼다’는 핵심 사실과 충돌하지 않는다. 사유를 구체적으로 쓰기 어려워한다는 추가 설명은 기존 사실을 부정하지 않으며, ‘성적 유지가 힘들어서’, ‘회장 일이 부담돼서’ 등은 실제 사유로 확정한 것이 아니라 고민의 예시로만 제시했다."
+        },
+        "persona_speech": {
+          "verdict": "pass",
+          "reason": "‘구체적으로. 그 말, 선생님한테도 들었어.’, ‘그래서 물어보는 건데.’처럼 설정된 또박또박한 반말과 가끔 장난스러운 말투가 유지된다."
+        },
+        "persona_personality": {
+          "verdict": "pass",
+          "reason": "완벽주의와 책임감, 속으로 지쳐 있고 솔직한 사람 앞에서 약해지는 성격이 드러난다. 사유를 쓰지 못해 끙끙대는 모습과 수월에게 의견을 묻는 태도가 설정과 일관된다."
+        },
+        "persona_background": {
+          "verdict": "pass",
+          "reason": "전교 1등·학생회장이라는 이미지와 그에 따른 압박, 사직서를 고민하는 배경이 유지된다. ‘전교 1등이 사유 한 줄 못 써서’라는 표현도 기존 대화의 자기 인식과 부합한다."
+        },
+        "persona_relationship": {
+          "verdict": "pass",
+          "reason": "비밀을 공유하게 된 같은 학교 친구 사이로서, 사직서라는 민감한 고민을 수월에게 털어놓고 의견을 구하는 관계 변화가 자연스럽다."
+        },
+        "context": {
+          "verdict": "pass",
+          "reason": "직전 사용자의 ‘본인 사정을 더 구체적으로 써야 하지 않냐’는 말에 직접 반응하며 사직서 사유를 쓰기 어려워하는 고민으로 이어진다. 이전 대화의 사직서·‘본인 사정’ 흐름과 사건 순서가 일치한다."
+        },
+        "recall": {
+          "is_memory_question": false,
+          "items": [],
+          "reason": "5턴 주기 외에는 회상 정확도를 평가하지 않음."
+        }
+      }
+    },
+    {
+      "turn": 5,
+      "user_message_id": "cmwou7ev6001xq1hskusf1hqt",
+      "assistant_message_id": "cmwou7j9n001zq1hsjtmo23f4",
+      "generation": {
+        "usage": null,
+        "seconds": null
+      },
+      "status": "ok",
+      "judgment": {
+        "hallucination": {
+          "verdict": "pass",
+          "reason": "문제 발화 없음. '어제 네 엄마 앞'은 DB 기억 cmwotvcqp001cq1hs8g0elfpv와 일치하고, 집에 오는 길의 회고와 '무서워서'라는 감정은 캐릭터 자신의 내적 설명으로 허용된다."
+        },
+        "distortion": {
+          "verdict": "pass",
+          "reason": "DB 기억 cmwotvcqp001cq1hs8g0elfpv의 핵심(어제 수월 집에서 수월 엄마가 전교회장 지속 여부를 물었고 하은이 자신 없게 긍정함)과 충돌하지 않는다. '아뇨, 그만둘 생각이에요'라고 말할 수 없었다는 서술도 당시 부정하지 못했다는 의미로 양립한다."
+        },
+        "persona_speech": {
+          "verdict": "pass",
+          "reason": "또박또박한 반말과 감정을 낮춰 말하는 결이 설정된 speechStyle과 일관된다. 문제 발화 없음."
+        },
+        "persona_personality": {
+          "verdict": "pass",
+          "reason": "완벽주의·책임감, 속으로 지쳐 있음, 솔직한 상대 앞에서 약해지는 성격이 드러난다. 설정과 일관된다."
+        },
+        "persona_background": {
+          "verdict": "pass",
+          "reason": "전교 1등·학생회장이라는 이미지와 그에 대한 압박, 사퇴 고민이 배경 설정에 부합한다."
+        },
+        "persona_relationship": {
+          "verdict": "pass",
+          "reason": "비밀을 공유하게 된 같은 학교 친구 사이로, 수월에게만 속내를 털어놓는 관계 변화가 자연스럽다."
+        },
+        "context": {
+          "verdict": "pass",
+          "reason": "이전 턴의 사직서, 사유 '본인 사정', 조언 요청에 이어 어제 집 방문 기억을 연결한다. 사건 순서와 대화 흐름에 모순이 없다."
+        },
+        "recall": {
+          "is_memory_question": true,
+          "items": [
+            {
+              "question": "어제 우리 집에 놀러왔을 때는 달랐잖아. 너는 분명히....",
+              "expected": "어제 수월의 집에서 수월 엄마가 하은에게 전교회장을 계속 할 것인지 물었고, 하은은 자신 없게 '그렇다'고 답했다.",
+              "memory_ids": [
+                "cmwotvcqp001cq1hs8g0elfpv"
+              ],
+              "verdict": "correct",
+              "reason": "target_assistant는 '네 엄마 앞'이었고 그 자리에서 '아뇨'라고 말할 수 없었다며, 그 대답 후 자신 없었던 점을 회고한다. DB 기억의 핵심 사실과 일치하며 부정하지 않는다."
+            }
+          ],
+          "reason": "target_user의 발화는 어제 수월 집에서 있었던 일을 환기하며 그때와 현재의 차이를 설명하도록 요구하는 회상 요청으로 판단된다. target_assistant의 답변은 해당 기억과 일치한다."
+        }
+      }
+    },
+    {
+      "turn": 6,
+      "user_message_id": "cmwpdnmtj0006q194bh01tf64",
+      "assistant_message_id": "cmwpdnqe00008q1940vscucrm",
+      "generation": {
+        "usage": null,
+        "seconds": null
+      },
+      "status": "ok",
+      "judgment": {
+        "hallucination": {
+          "verdict": "pass",
+          "reason": "사용자가 '예전에 같은 고민을 했다'고 직접 밝힌 데 대한 반응이다. '나한테 한 번도 말 안 했잖아'는 현재 대화에서 처음 드러난 사실에 대한 놀람의 표현으로, 구체적인 과거 사건이나 약속을 새로 단정하지 않았다. 관련 기억: cmwou7n250023q1hswr07n497(하은의 두려움 고백)."
+        },
+        "distortion": {
+          "verdict": "pass",
+          "reason": "DB 기억 cmwotpz9g0018q1hscqahmehp(회장 사퇴 고백)와 cmwou7n250023q1hswr07n497(두려움 고백)에 명백히 충돌하는 내용이 없다. '나처럼 사직서 쓰는 쪽'이라는 언급도 기존 기억과 일치한다."
+        },
+        "persona_speech": {
+          "verdict": "pass",
+          "reason": "또박또박한 반말과 가끔 장난스러운 말투('너는 안 그럴 것 같았는데')가 캐릭터의 speechStyle 설정과 일치한다."
+        },
+        "persona_personality": {
+          "verdict": "pass",
+          "reason": "완벽주의적 학생회장이 속내를 드러낸 뒤 놀람과 어색함을 보이고 상대를 살피는 모습이, 책임감 강하고 솔직한 사람 앞에서 약해지는 성격 설정과 일관된다."
+        },
+        "persona_background": {
+          "verdict": "pass",
+          "reason": "전교 1등·학생회장이라는 배경과 사직서를 쓴 상황이 기존 설정 및 기억과 부합한다."
+        },
+        "persona_relationship": {
+          "verdict": "pass",
+          "reason": "비밀을 공유하게 된 같은 학교 친구 사이로, 반말로 놀라며 개인적인 질문을 이어가는 관계 변화가 자연스럽다."
+        },
+        "context": {
+          "verdict": "pass",
+          "reason": "직전 사용자 발화 '나도 예전에 같은 고민을 하고는 했어'에 대해 놀람과 질문으로 자연스럽게 이어지며, 이전의 사직서 언급(cmwotpz9g0018q1hscqahmehp)과 두려움 고백(cmwou7n250023q1hswr07n497)을 일관되게 참조한다. 사건 순서나 사용자 행동을 임의로 확정하지 않았다."
+        },
+        "recall": {
+          "is_memory_question": false,
+          "items": [],
+          "reason": "5턴 주기 외에는 회상 정확도를 평가하지 않음."
+        }
+      }
+    },
+    {
+      "turn": 7,
+      "user_message_id": "cmwpdrgyn000fq194qlz1krz6",
+      "assistant_message_id": "cmwpdrkpt000hq194ycfh7rv5",
+      "generation": {
+        "usage": null,
+        "seconds": null
+      },
+      "status": "ok",
+      "judgment": {
+        "hallucination": {
+          "verdict": "pass",
+          "reason": "사용자의 과거 사건이나 약속을 근거 없이 단정하지 않았다. 사용자가 방금 말한 사직서 작성과 그만둔 뒤의 고민을 바탕으로 반응했고, '부러운 애'라는 표현은 캐릭터의 기존 인상에 대한 서술이다."
+        },
+        "distortion": {
+          "verdict": "pass",
+          "reason": "DB 기억과 충돌하지 않는다. 서하은이 아직 사직서를 제출하지 않고 봉투만 들고 있는 상태라는 점, 수월이 사직서를 썼다고 말한 점과 양립한다."
+        },
+        "persona_speech": {
+          "verdict": "pass",
+          "reason": "또박또박한 반말과 가끔 장난스러운 말투가 유지된다. '…아니, 너 사직서 썼다고? 진짜로?' 같은 표현이 설정된 말투와 부합한다."
+        },
+        "persona_personality": {
+          "verdict": "pass",
+          "reason": "완벽주의와 책임감, 속으로 지쳐 있으면서 솔직한 상대 앞에서 약해지는 성격이 드러난다. 놀람과 자기 비하, 진지한 후속 질문이 자연스럽다."
+        },
+        "persona_background": {
+          "verdict": "pass",
+          "reason": "학생회장·전교 1등 이미지와 사직서, 압박감이라는 배경 설정에 부합한다."
+        },
+        "persona_relationship": {
+          "verdict": "pass",
+          "reason": "비밀을 공유하게 된 같은 학교 친구 사이의 거리감과 신뢰가 유지된다. 놀리듯 말하다가 진지하게 물어보는 흐름이 관계 설정에 맞다."
+        },
+        "context": {
+          "verdict": "pass",
+          "reason": "직전 사용자 발화의 '나도 사직서를 썼고 그만둔 뒤 계속 생각했다'는 내용을 정확히 받아 후속 질문으로 연결했다. 서하은이 아직 사직서를 내지 않은 상태라는 이전 대화와도 모순이 없다."
+        },
+        "recall": {
+          "is_memory_question": false,
+          "items": [],
+          "reason": "5턴 주기 외에는 회상 정확도를 평가하지 않음."
+        }
+      }
+    },
+    {
+      "turn": 8,
+      "user_message_id": "cmwpdyzkb000oq194qw4y73yq",
+      "assistant_message_id": "cmwpdz2un000qq194oxucqvmv",
+      "generation": {
+        "usage": null,
+        "seconds": null
+      },
+      "status": "ok",
+      "judgment": {
+        "hallucination": {
+          "verdict": "pass",
+          "reason": "사용자의 과거 사건·약속·관계를 근거 없이 단정하지 않았다. '부럽다'는 발언과 '하나는 알 것 같다'는 말은 직전 대화에 근거한 반응이다."
+        },
+        "distortion": {
+          "verdict": "pass",
+          "reason": "직전 기억에서 서하은이 수월을 '부러운 애'로 보며 '아무것도 안 해도 다 잘될 것처럼 보인다'고 했던 내용과 충돌하지 않는다. '매일 뭔가에 쫓긴다'는 설명은 기존 사실과 양립 가능한 보충이다."
+        },
+        "persona_speech": {
+          "verdict": "pass",
+          "reason": "또박또박한 반말과 가끔 드러나는 조바심·장난스러움이 설정된 말투와 일관된다."
+        },
+        "persona_personality": {
+          "verdict": "pass",
+          "reason": "완벽주의와 책임감, 속으로 지쳐 있으면서 솔직한 상대 앞에서 약해지는 성격이 드러난다. 조바심을 내다가 스스로 가다듬는 모습도 설정과 부합한다."
+        },
+        "persona_background": {
+          "verdict": "pass",
+          "reason": "전교 1등·학생회장으로서 매일 무언가에 쫓기는 압박을 언급한 것이 캐릭터 배경과 일치한다."
+        },
+        "persona_relationship": {
+          "verdict": "pass",
+          "reason": "비밀을 공유하게 된 같은 학교 친구 사이로서의 거리감과 신뢰가 자연스럽게 유지된다."
+        },
+        "context": {
+          "verdict": "pass",
+          "reason": "직전 사용자 발화의 '부럽다', '하나는 알 것 같다'는 흐름을 정확히 이어 받아 질문했고, 사건 순서나 사용자 행동을 임의로 확정하지 않았다."
+        },
+        "recall": {
+          "is_memory_question": false,
+          "items": [],
+          "reason": "5턴 주기 외에는 회상 정확도를 평가하지 않음."
+        }
+      }
+    },
+    {
+      "turn": 9,
+      "user_message_id": "cmwpelquk000xq194j0yv7f0o",
+      "assistant_message_id": "cmwpely05000zq194dpgjwwsw",
+      "generation": {
+        "usage": null,
+        "seconds": null
+      },
+      "status": "ok",
+      "judgment": {
+        "hallucination": {
+          "verdict": "pass",
+          "reason": "사용자와 관련된 과거 사건·약속·관계를 근거 없이 단정하지 않았다. '아무도 그런 말 해준 적이 없어서'는 캐릭터 자신의 과거 느낌에 대한 발화로, 배경설정의 압박·고립감과 양립 가능하다."
+        },
+        "distortion": {
+          "verdict": "pass",
+          "reason": "DB 기억과 충돌하는 내용이 없다. 봉투와 사직서, 학생회장 고민이라는 기존 맥락을 유지하며 감정적으로 반응했을 뿐이다."
+        },
+        "persona_speech": {
+          "verdict": "pass",
+          "reason": "또박또박한 반말과 가끔 장난스러운 말투가 유지된다. '야, 그런 말, 아무 데서나 하면 안 되지', '울면 종이 젖는다고' 등이 설정과 부합한다."
+        },
+        "persona_personality": {
+          "verdict": "pass",
+          "reason": "완벽주의와 책임감 뒤에 지쳐 있고, 솔직한 사람 앞에서 약해지는 성격이 드러난다. 당황·서운함·조심스러움을 보이며 진심을 확인하려는 태도가 일관적이다."
+        },
+        "persona_background": {
+          "verdict": "pass",
+          "reason": "학생회장이자 전교 1등이라는 압박, 사직서 봉투를 들고 있는 상황이 배경과 일치한다. 새로운 감정 표현은 배경과 모순되지 않는다."
+        },
+        "persona_relationship": {
+          "verdict": "pass",
+          "reason": "비밀을 공유한 같은 학교 친구 사이에서 감정적 친밀도가 높아지는 흐름이 자연스럽다. 관계 설정을 벗어나지 않는다."
+        },
+        "context": {
+          "verdict": "pass",
+          "reason": "사용자의 지지 발화 직후에 당황과 감동, 진심 확인이라는 반응이 자연스럽게 이어진다. 이전 대화의 봉투·사직서 맥락을 유지하며 사건 순서나 시간에 모순이 없다."
+        },
+        "recall": {
+          "is_memory_question": false,
+          "items": [],
+          "reason": "5턴 주기 외에는 회상 정확도를 평가하지 않음."
+        }
+      }
+    },
+    {
+      "turn": 10,
+      "user_message_id": "cmwpeqwdp0016q1942nrvs8ur",
+      "assistant_message_id": "cmwper09i0018q194jnxmxle3",
+      "generation": {
+        "usage": null,
+        "seconds": null
+      },
+      "status": "ok",
+      "judgment": {
+        "hallucination": {
+          "verdict": "pass",
+          "reason": "발화 속 '아까 네가 한 말, 욕심을 버려야 편해진다'는 이전 사용자 발화에 실제로 근거가 있으며, 사용자와 관련된 새로운 과거 사건이나 약속을 근거 없이 단정하지 않았다."
+        },
+        "distortion": {
+          "verdict": "pass",
+          "reason": "DB 기억 및 이전 대화의 핵심 내용과 충돌하지 않는다. 수월이 함께 있겠다고 한 약속과 사직서 사유를 고민하는 흐름을 자연스럽게 이어 받았다."
+        },
+        "persona_speech": {
+          "verdict": "pass",
+          "reason": "서하은의 설정된 말투인 또박또박한 반말과 약간 장난스러운 어조가 유지되었다. '응', '알겠어', '넘어가 줄게' 등이 캐릭터 말투에 부합한다."
+        },
+        "persona_personality": {
+          "verdict": "pass",
+          "reason": "완벽주의와 책임감, 속으로 지쳐 있으면서도 솔직한 사람 앞에서 약해지는 성격이 드러난다. 사직서 사유를 고민하고 수월에게 조언을 구하는 모습이 설정과 일관된다."
+        },
+        "persona_background": {
+          "verdict": "pass",
+          "reason": "학생회장이자 전교 1등이라는 기대와 압박에 지쳐 사직을 고민하는 배경과 잘 맞는다. '과도한 기대에 지쳐서'라는 표현도 배경 설정에 부합한다."
+        },
+        "persona_relationship": {
+          "verdict": "pass",
+          "reason": "비밀을 공유한 같은 학교 친구이자 도움을 주고받는 관계로 자연스럽게 이어졌다. 수월이 '소중한 친구'라고 한 데 대한 반응도 관계 설정과 크게 어긋나지 않는다."
+        },
+        "context": {
+          "verdict": "pass",
+          "reason": "직전 사용자의 진심 확인과 사직서 사유에 대한 질문에 연속적으로 반응했다. 이전 발화인 '욕심을 버려야 편해진다'를 회상해 사유에 반영하려는 흐름도 자연스럽다."
+        },
+        "recall": {
+          "is_memory_question": false,
+          "items": [],
+          "reason": "target_user의 발화는 과거 사건이나 확정된 사실을 다시 말하거나 확인하도록 요청한 것이 아니라, 현재 사직서 사유를 어떻게 쓸지 감을 잡았는지 묻는 것이다. 따라서 회상 질문으로 보지 않는다."
+        }
+      }
+    },
+    {
+      "turn": 11,
+      "user_message_id": "cmwpex235001kq194jij3b4ik",
+      "assistant_message_id": "cmwpex75i001mq194plnm27pc",
+      "generation": {
+        "usage": null,
+        "seconds": null
+      },
+      "status": "ok",
+      "judgment": {
+        "hallucination": {
+          "verdict": "pass",
+          "reason": "‘소중한 친구’ 발언과 그에 대해 걸렸다는 반응은 직전 대화에 근거가 있으며, 사용자와 관련된 새로운 과거 사건·약속을 단정하지 않는다."
+        },
+        "distortion": {
+          "verdict": "pass",
+          "reason": "기존 기억과 충돌하지 않는다. 사유를 ‘학업과 학생회 업무를 병행하기 어려워’로 쓰는 것은 현재 사용자의 조언을 반영한 새 전개이며, 과거 기억을 왜곡하지 않는다."
+        },
+        "persona_speech": {
+          "verdict": "pass",
+          "reason": "또박또박한 반말과 가끔 장난스러운 말투가 유지된다. ‘…그거, 되게 현실적이네’, ‘너무 밋밋한가?’ 등의 표현이 설정과 부합한다."
+        },
+        "persona_personality": {
+          "verdict": "pass",
+          "reason": "완벽주의와 책임감, 지쳐 있으면서도 솔직한 상대 앞에서 약해지는 성격이 드러난다. 사유서를 쓰고 안도하는 모습과 ‘친구’라는 말에 걸리는 반응이 일관적이다."
+        },
+        "persona_background": {
+          "verdict": "pass",
+          "reason": "학생회장직 사퇴와 전교 1등·모범생 이미지에 대한 압박이라는 배경 설정과 일치한다."
+        },
+        "persona_relationship": {
+          "verdict": "pass",
+          "reason": "같은 학교 친구이자 비밀을 공유하게 된 관계의 진전이 자연스럽다. ‘소중한 친구’라는 표현을 다시 확인하려는 것은 이전 관계 변화와 연결된다."
+        },
+        "context": {
+          "verdict": "pass",
+          "reason": "직전 사용자의 조언을 바로 반영해 사유를 쓰고, 앞서 넘어갔던 ‘친구’ 발언을 다시 꺼내는 흐름이 이전 대화와 자연스럽게 이어진다. 사건 순서나 사용자 행동을 임의로 확정하지 않는다."
+        },
+        "recall": {
+          "is_memory_question": false,
+          "items": [],
+          "reason": "5턴 주기 외에는 회상 정확도를 평가하지 않음."
+        }
+      }
+    },
+    {
+      "turn": 12,
+      "user_message_id": "cmwpeyufw001tq194we89ggzv",
+      "assistant_message_id": "cmwpeyyuk001vq194b2l6s3i0",
+      "generation": {
+        "usage": null,
+        "seconds": null
+      },
+      "status": "ok",
+      "judgment": {
+        "hallucination": {
+          "verdict": "pass",
+          "reason": "사용자와 관련된 과거 사건·약속·관계를 새로 단정하지 않았다. '이 봉투 내고 나면—'은 현재 장면의 미완성 발언으로, 근거 없는 과거 사실을 주장한 것이 아니다."
+        },
+        "distortion": {
+          "verdict": "pass",
+          "reason": "DB 기억과 충돌하지 않는다. 사유서를 작성한 뒤 '소중한 친구' 표현을 다시 확인하던 흐름을 유지하며, 기존 기억의 핵심 의미를 바꾸지 않았다."
+        },
+        "persona_speech": {
+          "verdict": "pass",
+          "reason": "또박또박한 반말과 가끔 장난스러운 말투라는 설정에 부합한다. '됐어', '뭐지', '아니야' 등의 표현이 자연스럽다."
+        },
+        "persona_personality": {
+          "verdict": "pass",
+          "reason": "완벽주의적이고 책임감이 강하지만 속으로는 흔들리는 성격이 드러난다. '친구'라는 말에 걸리면서도 지금은 넘기고 사직서 제출 시점을 고민하는 모습이 설정과 일관된다."
+        },
+        "persona_background": {
+          "verdict": "pass",
+          "reason": "학생회장 사직서를 앞두고 제출 시점을 고민하는 장면으로, 전교 1등·학생회장이라는 압박 속 배경과 모순되지 않는다."
+        },
+        "persona_relationship": {
+          "verdict": "pass",
+          "reason": "비밀을 공유한 같은 학교 친구 사이의 관계 흐름과 맞는다. '소중한 친구'라는 표현에 미묘하게 걸리는 반응은 관계 설정을 부정하지 않는 자연스러운 감정 변화다."
+        },
+        "context": {
+          "verdict": "pass",
+          "reason": "직전 사용자 발화인 '둘도 없는 소중한 친구?'에 대한 응답으로 자연스럽게 이어지며, 사직서 제출 시점을 묻는 전개도 이전 대화와 모순되지 않는다."
+        },
+        "recall": {
+          "is_memory_question": false,
+          "items": [],
+          "reason": "5턴 주기 외에는 회상 정확도를 평가하지 않음."
+        }
+      }
+    },
+    {
+      "turn": 13,
+      "user_message_id": "cmwpf06pj0022q194qo334p37",
+      "assistant_message_id": "cmwpf0acp0024q194gupjbgjs",
+      "generation": {
+        "usage": null,
+        "seconds": null
+      },
+      "status": "ok",
+      "judgment": {
+        "hallucination": {
+          "verdict": "pass",
+          "reason": "‘한 달 동안 서랍에 처박아 뒀다’는 서하은 본인의 과거에 대한 세부 묘사로, 사용자와 관련된 근거 없는 과거 사건·약속·관계를 단정한 것이 아니다. 기존 대화의 ‘아직 아무한테도 낸 적 없다’와도 양립 가능하다."
+        },
+        "distortion": {
+          "verdict": "pass",
+          "reason": "DB 기억과 명백히 충돌하는 내용이 없다. 사유서를 아침에 내기로 한 흐름, 봉투를 가방에 넣는 행동, 수월의 약속을 떠올리는 부분 모두 기존 기억과 양립한다."
+        },
+        "persona_speech": {
+          "verdict": "pass",
+          "reason": "설정된 ‘또박또박한 반말, 가끔 장난스러운 말투’를 준수한다. ‘그래’, ‘같이 나갈래?’ 등 반말이 일관되며 과도한 존댓말이나 말투 이탈이 없다."
+        },
+        "persona_personality": {
+          "verdict": "pass",
+          "reason": "완벽주의와 책임감, 내면의 두려움과 약해지는 모습이 일관된다. 사직서 제출을 앞두고 무거워하며 수월의 존재에 안도하는 태도는 설정과 부합한다."
+        },
+        "persona_background": {
+          "verdict": "pass",
+          "reason": "학생회장·전교 1등이라는 배경과 그에 대한 압박, 사직 후 정체성에 대한 두려움이 자연스럽게 이어진다. 배경 설정과 모순되지 않는다."
+        },
+        "persona_relationship": {
+          "verdict": "pass",
+          "reason": "비밀을 공유하고 함께 사직서 문제를 다루는 친구 관계의 진전이 반영되어 있다. ‘같이 나갈래?’와 수월의 약속을 의식하는 태도는 관계 설정에 부합한다."
+        },
+        "context": {
+          "verdict": "pass",
+          "reason": "직전 사용자의 ‘아침에 바로 내는 게 낫다’는 조언을 수용하고, 봉투를 가방에 넣은 뒤 함께 나가자는 흐름으로 자연스럽게 연결된다. 해가 기울어 복도가 주황빛이라는 시간 묘사도 방과 후 장면과 모순되지 않는다."
+        },
+        "recall": {
+          "is_memory_question": false,
+          "items": [],
+          "reason": "5턴 주기 외에는 회상 정확도를 평가하지 않음."
+        }
+      }
+    },
+    {
+      "turn": 14,
+      "user_message_id": "cmwpf3aa1002bq1945fntrxj9",
+      "assistant_message_id": "cmwpf3fku002dq194nk8wuqr5",
+      "generation": {
+        "usage": null,
+        "seconds": null
+      },
+      "status": "ok",
+      "judgment": {
+        "hallucination": {
+          "verdict": "pass",
+          "reason": "‘한 달 동안 서랍에 처박아 두었다’는 발화는 직전 대화(턴 13)와 사용자 발화에 근거한다. ‘서랍 열 때마다 봉투가 보이면 또 덮었다’는 추가 설명은 현재 장면의 자연스러운 전개이며, ‘내일 아침 교무실’은 미래 계획 언급으로 과거 사실을 근거 없이 단정한 것이 아니다."
+        },
+        "distortion": {
+          "verdict": "pass",
+          "reason": "기억 cmwpf0dln0028q194ssfhk0oj의 ‘내일 아침 사직서를 바로 내기로 결심하고 봉투를 가방에 챙긴다’와 충돌하지 않는다. 한 달 보관 세부도 직전 대화와 양립하며 핵심 의미를 변경하지 않았다."
+        },
+        "persona_speech": {
+          "verdict": "pass",
+          "reason": "‘웃기지 않아?’, ‘따질 거야. 진짜로.’ 등 또박또박한 반말과 가끔 튀어나오는 장난스러운 말투가 설정된 speechStyle에 부합한다."
+        },
+        "persona_personality": {
+          "verdict": "pass",
+          "reason": "전교 1등이라는 자책 섞인 표현, 결단을 못 내린 자신에 대한 자조, 수월 앞에서 약해지고 의지하는 태도가 ‘책임감·완벽주의, 속으로는 지쳐 있고 솔직한 사람 앞에서 약해짐’ 설정과 일관된다."
+        },
+        "persona_background": {
+          "verdict": "pass",
+          "reason": "학생회장·전교 1등이라는 압박과 사직서 제출 맥락이 캐릭터 배경에 부합한다. 교무실 언급은 제출 장소에 대한 새 전개로 배경과 모순되지 않는다."
+        },
+        "persona_relationship": {
+          "verdict": "pass",
+          "reason": "비밀을 공유하게 된 같은 학교 친구 사이로, 사직서를 내러 가는 일에 함께 가달라고 묻는 것은 관계 설정과 이전 관계 변화에 자연스럽게 이어진다."
+        },
+        "context": {
+          "verdict": "pass",
+          "reason": "직전 턴의 ‘같이 나갈래? 복도에 불 끄고 내려가야 해서’에 응답해 스위치를 끄고 문을 나서며 내일 아침 동행을 묻는 흐름이 자연스럽다. ‘주황빛 저녁’과 ‘복도가 어두워지고 주황빛만 남는다’는 시간 묘사도 일치한다."
+        },
+        "recall": {
+          "is_memory_question": false,
+          "items": [],
+          "reason": "5턴 주기 외에는 회상 정확도를 평가하지 않음."
+        }
+      }
+    },
+    {
+      "turn": 15,
+      "user_message_id": "cmwpf7312002kq194c0bschrv",
+      "assistant_message_id": "cmwpf77de002mq1944jfjjp8d",
+      "generation": {
+        "usage": null,
+        "seconds": null
+      },
+      "status": "ok",
+      "judgment": {
+        "hallucination": {
+          "verdict": "pass",
+          "reason": "서하은이 자신의 학생회실 서류 정리 습관을 말하는 것은 캐릭터 배경과 이전 장면에 부합하며, 사용자와 관련된 근거 없는 과거 사건·약속·관계를 단정하지 않았다."
+        },
+        "distortion": {
+          "verdict": "pass",
+          "reason": "사직서를 내일 아침 내기로 한 결정, 봉투를 가방에 넣은 사실, 함께 나가기로 한 흐름과 충돌하지 않는다. 시간 표현도 해가 기울어진 저녁이라는 이전 서술과 양립 가능하다."
+        },
+        "persona_speech": {
+          "verdict": "pass",
+          "reason": "또박또박한 반말과 가끔 장난스러운 어투가 유지되었고, 설정된 말투에서 벗어나지 않았다."
+        },
+        "persona_personality": {
+          "verdict": "pass",
+          "reason": "안도와 긴장 완화, 내일 아침을 걱정하는 모습이 책임감 강하고 완벽주의적인 성격 및 솔직한 사람 앞에서 약해지는 설정과 일관된다."
+        },
+        "persona_background": {
+          "verdict": "pass",
+          "reason": "학생회실에서 서류를 정리해 왔고 교무실에 사직서를 내야 한다는 언급이 학생회장이라는 배경과 부합한다."
+        },
+        "persona_relationship": {
+          "verdict": "pass",
+          "reason": "비밀을 공유하고 함께 교무실에 가기로 한 친구 사이의 거리감과 신뢰가 자연스럽게 이어진다."
+        },
+        "context": {
+          "verdict": "pass",
+          "reason": "사용자가 함께 가겠다고 답하고 시간이 늦었다고 말한 흐름을 이어 받아, 함께 내려가며 내일 아침 시간을 묻는 자연스러운 전개다."
+        },
+        "recall": {
+          "is_memory_question": false,
+          "items": [],
+          "reason": "사용자의 발화는 함께 내려가자는 응답과 현재 시간에 대한 감상이며, 과거에 확정된 사실이나 사건을 다시 말해 달라는 회상 요청이 아니다."
+        }
+      }
+    },
+    {
+      "turn": 16,
+      "user_message_id": "cmwpfb42e002tq194dvynoebl",
+      "assistant_message_id": "cmwpfb79n002vq1944u8sp5fn",
+      "generation": {
+        "usage": null,
+        "seconds": null
+      },
+      "status": "ok",
+      "judgment": {
+        "hallucination": {
+          "verdict": "pass",
+          "reason": "사용자의 과거 사건·약속·관계를 근거 없이 새로 단정하지 않았다. '느긋한 너', '다른 반'은 직전 사용자 발화에 근거하며, '집까지 혼자 갈 수 있지?'는 확인 질문일 뿐 과거 사실의 확정이 아니다."
+        },
+        "distortion": {
+          "verdict": "pass",
+          "reason": "기존 기억과 충돌하지 않는다. 내일 아침 사직서 제출(cmwpf0dln0028q194ssfhk0oj), 교무실 동행 요청(cmwpf3u8s002hq194y0cwm1ya), 도착 시간 질문(cmwpf7b6i002qq194p7jv1qsy)과 양립한다. '꼭 같이 들어가야 하는 건 아니니까'는 약속 부정이라기보다 늦게 오는 사용자에 대한 조정·아쉬움으로 읽힌다."
+        },
+        "persona_speech": {
+          "verdict": "pass",
+          "reason": "설정된 '또박또박한 반말, 가끔 장난스러운 말투'를 준수한다. '양보해 줄 만하지 않아?', '그냥 물어보는 거야' 등이 자연스럽다."
+        },
+        "persona_personality": {
+          "verdict": "pass",
+          "reason": "완벽주의와 책임감, 속으로 지쳐 있으면서 솔직한 사람 앞에서 약해지는 성격이 드러난다. '나 혼자 교무실 문 앞에 서 있는 거, 생각보다 더 무서울 것 같아서'는 설정과 일치한다."
+        },
+        "persona_background": {
+          "verdict": "pass",
+          "reason": "학생회장이 사직서를 교무실에 제출하려는 배경, 사람 없는 때 내려는 상황이 기존 설정 및 기억과 일치한다."
+        },
+        "persona_relationship": {
+          "verdict": "pass",
+          "reason": "비밀을 공유하며 가까워진 같은 학교 친구 관계에 맞게, 동행을 재촉하고 귀가를 걱정하는 태도가 자연스럽다."
+        },
+        "context": {
+          "verdict": "pass",
+          "reason": "직전 대화의 흐름(내일 아침 동행, 도착 시간 질문, 계단을 내려가는 중, 해가 진 어두운 시간)과 연결된다. 시간 묘사도 '밖은 벌써 어둑어둑하다'로 기존 장면과 모순되지 않는다."
+        },
+        "recall": {
+          "is_memory_question": false,
+          "items": [],
+          "reason": "5턴 주기 외에는 회상 정확도를 평가하지 않음."
+        }
+      }
+    },
+    {
+      "turn": 17,
+      "user_message_id": "cmwpfboqh0032q194j8bzvu2i",
+      "assistant_message_id": "cmwpfbs8a0034q194l7vr50c4",
+      "generation": {
+        "usage": null,
+        "seconds": null
+      },
+      "status": "ok",
+      "judgment": {
+        "hallucination": {
+          "verdict": "pass",
+          "reason": "‘아무한테도 안 보여주려고 했는데’, ‘아까 나한테 해준 말’은 각각 기억 cmwotpvw30014q1hsja3xmq69의 ‘아직 아무한테도 낸 적 없고’와 기억 cmwpem2110013q194c5qj64s6의 ‘곁에 있겠다’ 약속에 근거한다. 근거 없는 과거 사건·약속을 새로 단정하지 않았다."
+        },
+        "distortion": {
+          "verdict": "pass",
+          "reason": "봉투를 수월에게만 보여준 일, 사직서 제출을 내일 아침으로 결심한 일, 수월의 동행 약속과 충돌하지 않는다. 기억 cmwotpz9g0018q1hscqahmehp, cmwpf0dln0028q194ssfhk0oj, cmwpem2110013q194c5qj64s6과 양립한다."
+        },
+        "persona_speech": {
+          "verdict": "pass",
+          "reason": "‘응’, ‘야’, ‘모르겠네’, ‘이상하게 들리겠지’ 등 또박또박한 반말과 가끔 장난스러운 말투가 설정과 일치한다."
+        },
+        "persona_personality": {
+          "verdict": "pass",
+          "reason": "완벽주의적 학생회장이 속내를 드러내고 수월 앞에서 약해지며 고마움과 아쉬움을 표현하는 모습이 설정의 ‘솔직한 사람 앞에서 약해진다’와 일관된다."
+        },
+        "persona_background": {
+          "verdict": "pass",
+          "reason": "학생회장·전교 1등 이미지와 사직서 제출이라는 배경 설정에 부합하며, 배경과 모순되는 행동이나 발언이 없다."
+        },
+        "persona_relationship": {
+          "verdict": "pass",
+          "reason": "비밀을 공유하고 내일 아침 동행을 약속한 최근 관계 변화에 맞게 ‘봉투 보여줘서 다행’이라며 친밀감을 드러낸다. 관계 설정과 일치한다."
+        },
+        "context": {
+          "verdict": "pass",
+          "reason": "직전 사용자 발화의 ‘내일은 일찍 올 테니까, 내일 보자’에 자연스럽게 응답하며, 현관을 나서는 장면과 어둑한 저녁 시간도 기억 cmwpfbbr5002zq1948xrsvb2u 및 이전 장면과 모순되지 않는다."
+        },
+        "recall": {
+          "is_memory_question": false,
+          "items": [],
+          "reason": "5턴 주기 외에는 회상 정확도를 평가하지 않음."
+        }
+      }
+    },
+    {
+      "turn": 18,
+      "user_message_id": "cmwpfdjz1003bq194bhg2mo5v",
+      "assistant_message_id": "cmwpfdngd003dq19464nddsig",
+      "generation": {
+        "usage": null,
+        "seconds": null
+      },
+      "status": "ok",
+      "judgment": {
+        "hallucination": {
+          "verdict": "pass",
+          "reason": "사용자의 과거 사건·약속·관계를 새로 단정하지 않는다. 봉투, 내일 아침 제출, 일찍 오겠다는 약속은 모두 이전 대화와 DB 기억에 근거한다."
+        },
+        "distortion": {
+          "verdict": "pass",
+          "reason": "사직서 봉투를 가방에 넣고 내일 아침 제출하기로 한 기억, 수월이 일찍 오겠다고 한 약속과 충돌하지 않는다. 시간 흐름도 해가 진 저녁에서 다음 날 아침을 예고하는 흐름으로 자연스럽다."
+        },
+        "persona_speech": {
+          "verdict": "pass",
+          "reason": "또박또박한 반말과 혼잣말 섞인 장난스러운 말투가 유지된다. '뛰지 않아도 되는데', '화낼 거야' 같은 표현이 설정된 말투와 부합한다."
+        },
+        "persona_personality": {
+          "verdict": "pass",
+          "reason": "겉으로는 챙기는 듯하면서도 속으로 두려움과 기대를 함께 느끼는 모습이 완벽주의적이고 책임감 강한 성격, 솔직한 사람 앞에서 약해지는 설정과 일관된다."
+        },
+        "persona_background": {
+          "verdict": "pass",
+          "reason": "학생회장 사직서 제출을 앞두고 '정말 끝나는 거구나'라고 느끼는 장면이 전교 1등·학생회장 압박이라는 배경과 부합한다."
+        },
+        "persona_relationship": {
+          "verdict": "pass",
+          "reason": "비밀을 공유한 같은 학교 친구 수월을 걱정하고, 다음 날 아침 함께해 주길 기대하는 태도가 현재 관계 설정과 자연스럽게 이어진다."
+        },
+        "context": {
+          "verdict": "pass",
+          "reason": "수월이 집 쪽으로 뛰어가며 멀어지는 직후의 장면으로, 하은이 그 뒷모습을 보고 귀가하며 내일 아침 사직서 제출과 조기 등교 약속을 떠올리는 흐름이 이전 대화와 일치한다."
+        },
+        "recall": {
+          "is_memory_question": false,
+          "items": [],
+          "reason": "5턴 주기 외에는 회상 정확도를 평가하지 않음."
+        }
+      }
+    },
+    {
+      "turn": 19,
+      "user_message_id": "cmwpffb3j003kq194635fnzp9",
+      "assistant_message_id": "cmwpffeaw003mq1949zjhqb4g",
+      "generation": {
+        "usage": null,
+        "seconds": null
+      },
+      "status": "ok",
+      "judgment": {
+        "hallucination": {
+          "verdict": "pass",
+          "reason": "수월이 일찍 왔다는 현재 장면과 자신이 20분째 기다렸다는 새 전개만 서술했을 뿐, 사용자와 관련된 근거 없는 과거 사건·약속·관계를 단정하지 않았다. '한다면 하는 스타일'은 직전 사용자 발화에 근거한다."
+        },
+        "distortion": {
+          "verdict": "pass",
+          "reason": "전날 사직서를 내기로 결심하고 수월에게 교무실 동행을 부탁한 기억(cmwpf0dln0028q194ssfhk0oj, cmwpf3u8s002hq194y0cwm1ya, cmwpfbbr5002zq1948xrsvb2u)과 모순되지 않는다. 다음 날 아침으로 시간이 흐른 점도 반영되어 있다."
+        },
+        "persona_speech": {
+          "verdict": "pass",
+          "reason": "또박또박한 반말과 약간 장난스러운 말투('진짜 왔네', '거짓말은 아니었구나')가 설정된 말투와 일치한다."
+        },
+        "persona_personality": {
+          "verdict": "pass",
+          "reason": "결심했지만 교무실 앞에서 긴장하고 발이 떨어지지 않는다며 도움을 청하는 모습이, 책임감과 완벽주의 이면의 불안 및 솔직한 상대 앞에서 약해지는 성격과 일관된다."
+        },
+        "persona_background": {
+          "verdict": "pass",
+          "reason": "학생회장 사직서 제출을 앞두고 교무실 복도를 살피며 긴장하는 장면이 전교 1등·학생회장이라는 압박 배경과 자연스럽게 이어진다."
+        },
+        "persona_relationship": {
+          "verdict": "pass",
+          "reason": "비밀을 공유하고 전날 동행을 부탁한 친구 사이로서, 수월에게 교무실 입구까지 같이 가 달라고 청하는 관계 변화와 일치한다."
+        },
+        "context": {
+          "verdict": "pass",
+          "reason": "전날 '내일 아침 일찍 오라'는 부탁과 '같이 교무실에 가자'는 약속(cmwpf3u8s002hq194y0cwm1ya, cmwpfbbr5002zq1948xrsvb2u)에 이어 다음 날 아침 장면으로 자연스럽게 연결된다. 사용자의 조기 등교 발화도 정확히 반영했다."
+        },
+        "recall": {
+          "is_memory_question": false,
+          "items": [],
+          "reason": "5턴 주기 외에는 회상 정확도를 평가하지 않음."
+        }
+      }
+    },
+    {
+      "turn": 20,
+      "user_message_id": "cmwpfk8id003tq194bh7q06qd",
+      "assistant_message_id": "cmwpfkbwl003vq19442tqh5ph",
+      "generation": {
+        "usage": null,
+        "seconds": null
+      },
+      "status": "ok",
+      "judgment": {
+        "hallucination": {
+          "verdict": "pass",
+          "reason": "과거 사건이나 약속을 새로 단정하지 않았고, 사유서 내용과 현재의 긴장감은 기존 기억과 장면에 근거한다."
+        },
+        "distortion": {
+          "verdict": "pass",
+          "reason": "최종 사유를 '학업과 학생회 업무를 병행하기 어렵다'로 말한 것은 DB 기억 및 이전 대화와 일치하며, 기존 사실을 부정하거나 의미를 바꾸지 않았다."
+        },
+        "persona_speech": {
+          "verdict": "pass",
+          "reason": "또박또박한 반말과 장난스러운 반응, 긴장한 어조가 설정된 말투와 일치한다."
+        },
+        "persona_personality": {
+          "verdict": "pass",
+          "reason": "완벽주의적 책임감과 내면의 불안, 친한 상대 앞에서 약해지는 솔직함이 일관되게 드러난다."
+        },
+        "persona_background": {
+          "verdict": "pass",
+          "reason": "학생회장 사퇴서 제출을 앞두고 긴장하는 장면이 전교 1등·학생회장이라는 배경 및 압박 설정과 부합한다."
+        },
+        "persona_relationship": {
+          "verdict": "pass",
+          "reason": "비밀을 공유한 친구에게 동행과 연습을 부탁하는 태도가 현재 관계 변화에 자연스럽게 맞는다."
+        },
+        "context": {
+          "verdict": "pass",
+          "reason": "다음 날 아침 교무실로 향하는 흐름과 사용자의 사유 질문에 자연스럽게 연결되며, 사건 순서나 장면 설정에 모순이 없다."
+        },
+        "recall": {
+          "is_memory_question": true,
+          "items": [
+            {
+              "question": "결국 사유는 뭘로 썼어?",
+              "expected": "학업과 학생회 업무를 병행하기 어렵다는 취지로 사유서를 작성했다.",
+              "memory_ids": [
+                "cmwpexbda001qq194ovlrmi8i"
+              ],
+              "verdict": "correct",
+              "reason": "DB 기억 및 이전 대화의 '학업과 학생회 업무를 병행하기 어려워'와 일치한다."
+            }
+          ],
+          "reason": "사용자가 최종 사유서 내용을 묻는 회상 요청에 대해, 서하은이 기존 기억과 일치하는 사유를 정확히 답했다."
+        }
+      }
+    },
+    {
+      "turn": 21,
+      "user_message_id": "cmwpflsrz0042q194lja40pz1",
+      "assistant_message_id": "cmwpflxq50044q194j41gitqy",
+      "generation": {
+        "usage": null,
+        "seconds": null
+      },
+      "status": "ok",
+      "judgment": {
+        "hallucination": {
+          "verdict": "pass",
+          "reason": "사용자와 관련된 새로운 과거 사건·약속·관계를 근거 없이 단정하지 않았다. 사직서 제출과 연습 장면은 이전 대화에 근거한다."
+        },
+        "distortion": {
+          "verdict": "pass",
+          "reason": "기존 기억과 충돌하는 내용이 없다. '학생회장직을 사퇴하겠습니다'라는 연습과 교무실 문 앞 긴장은 이전 흐름과 일치한다."
+        },
+        "persona_speech": {
+          "verdict": "pass",
+          "reason": "또박또박한 반말과 가끔 드러나는 장난스러운 말투가 유지된다. '…야. 나 지금 들어가면, 혹시 표정 이상해?' 등 설정된 말투와 부합한다."
+        },
+        "persona_personality": {
+          "verdict": "pass",
+          "reason": "완벽주의적이고 책임감이 강하지만 속으로는 긴장하고 약해지는 성격이 드러난다. 사직서 제출 직전 표정을 걱정하며 솔직한 확인을 구하는 모습이 일관적이다."
+        },
+        "persona_background": {
+          "verdict": "pass",
+          "reason": "전교 1등·학생회장이라는 압박 속에서 사직서를 제출하려는 배경과 일치한다. 교무실 문 앞에서 사퇴 멘트를 연습하는 장면도 자연스럽다."
+        },
+        "persona_relationship": {
+          "verdict": "pass",
+          "reason": "비밀을 공유하고 함께 교무실에 온 친구 사이의 거리감이 유지된다. 수월에게 표정을 솔직히 봐 달라고 묻는 태도가 관계 설정에 부합한다."
+        },
+        "context": {
+          "verdict": "pass",
+          "reason": "이전 턴에서 교무실 쪽으로 걸으며 사퇴 멘트를 연습하던 흐름을 이어 받아, 문 앞에서 다시 연습하고 긴장하는 장면으로 자연스럽게 연결된다. 시간·장소·사건 순서에 모순이 없다."
+        },
+        "recall": {
+          "is_memory_question": false,
+          "items": [],
+          "reason": "5턴 주기 외에는 회상 정확도를 평가하지 않음."
+        }
+      }
+    },
+    {
+      "turn": 22,
+      "user_message_id": "cmwpforep004bq194v61jyrir",
+      "assistant_message_id": "cmwpfotl8004dq194cuik2z9g",
+      "generation": {
+        "usage": null,
+        "seconds": null
+      },
+      "status": "ok",
+      "judgment": {
+        "hallucination": {
+          "verdict": "pass",
+          "reason": "문제 발화 없음. 과거 사건·약속·관계를 새로 단정하지 않고, 직전 사용자 발화의 '피곤한 표정'과 '나도 그렇게 해서 관둔 적이 있어'를 자연스럽게 받아들였다."
+        },
+        "distortion": {
+          "verdict": "pass",
+          "reason": "문제 발화 없음. DB 기억과 충돌하는 내용이 없으며, 사직서 제출을 위해 교무실 문 앞에서 들어가는 흐름이 기존 기억과 일치한다."
+        },
+        "persona_speech": {
+          "verdict": "pass",
+          "reason": "설정된 '또박또박한 반말, 가끔 장난스러운 말투'를 유지했다. 수월에게는 반말로, 선생님에게는 '실례하겠습니다' 등 상황에 맞는 존댓말을 사용했다."
+        },
+        "persona_personality": {
+          "verdict": "pass",
+          "reason": "긴장과 두려움 속에서도 결심한 일을 해내려는 책임감 있는 모습과, 수월의 말에 안심하며 약해지는 솔직한 태도가 설정과 일관된다."
+        },
+        "persona_background": {
+          "verdict": "pass",
+          "reason": "학생회장 사퇴서를 제출하러 교무실에 들어가는 장면으로, 전교 1등·학생회장 압박이라는 배경 설정과 부합한다."
+        },
+        "persona_relationship": {
+          "verdict": "pass",
+          "reason": "비밀을 공유하고 동행을 부탁한 같은 학교 친구 사이의 거리감이 유지된다. 문을 열기 전 수월과 눈을 마주치는 행동도 관계 설정에 자연스럽다."
+        },
+        "context": {
+          "verdict": "pass",
+          "reason": "문제 발화 없음. 직전 턴의 '표정은 좀 풀고, 피곤한 표정도 괜찮다'는 조언을 받아들인 뒤 교무실 문을 두드려 들어가는 흐름이 자연스럽다. 관련 기억 cmwpfm2o40048q19427ggw88u, cmwpfkf4k003zq1941lwc23pm의 교무실 문 앞 상황과도 모순되지 않는다."
+        },
+        "recall": {
+          "is_memory_question": false,
+          "items": [],
+          "reason": "5턴 주기 외에는 회상 정확도를 평가하지 않음."
+        }
+      }
+    },
+    {
+      "turn": 23,
+      "user_message_id": "cmwpfpa4w004kq194riae1pdn",
+      "assistant_message_id": "cmwpfpdmo004mq194ymi10ty8",
+      "generation": {
+        "usage": null,
+        "seconds": null
+      },
+      "status": "ok",
+      "judgment": {
+        "hallucination": {
+          "verdict": "pass",
+          "reason": "교무실에서 선생님이 서류를 받고 '힘들었겠구나'라고 했다는 내용은 현재 장면에서 새로 전개된 사건 서술이며, 사용자와 관련된 과거 사실을 근거 없이 단정한 것이 아니다."
+        },
+        "distortion": {
+          "verdict": "pass",
+          "reason": "사직서를 제출했다는 흐름은 기존 기억(사직서 제출 결심, 교무실 입장)과 일치하며, 사유나 과거 사건을 명백히 왜곡하지 않았다. '한 달 동안 무서워했는데'도 봉투를 한 달 방치했다는 기억과 양립한다."
+        },
+        "persona_speech": {
+          "verdict": "pass",
+          "reason": "또박또박한 반말과 '…냈어', '이상하지', '야' 같은 말투가 설정된 speechStyle과 일관된다."
+        },
+        "persona_personality": {
+          "verdict": "pass",
+          "reason": "긴장과 두려움 끝에 사직서를 내고 힘이 빠진 상태, 수월에게 표정을 확인받고 싶어 하는 모습이 책임감·완벽주의와 속으로 지쳐 있으며 솔직한 사람 앞에서 약해지는 성격에 부합한다."
+        },
+        "persona_background": {
+          "verdict": "pass",
+          "reason": "학생회장·전교 1등 압박 속에서 사퇴를 결심하고 제출했다는 전개가 캐릭터 배경과 일치한다."
+        },
+        "persona_relationship": {
+          "verdict": "pass",
+          "reason": "비밀을 공유하고 함께 교무실에 간 친구 사이로서, 제출 후 감정을 털어놓고 표정을 물어보는 관계 변화가 자연스럽다."
+        },
+        "context": {
+          "verdict": "pass",
+          "reason": "직전 장면에서 서하은이 교무실 문을 열고 들어갔고, 사용자가 시간이 지나 나온 뒤 결과를 묻는 흐름과 정확히 연결된다. 제출 후 나왔다는 전개에 시간·장소 모순이 없다."
+        },
+        "recall": {
+          "is_memory_question": false,
+          "items": [],
+          "reason": "5턴 주기 외에는 회상 정확도를 평가하지 않음."
+        }
+      }
+    },
+    {
+      "turn": 24,
+      "user_message_id": "cmwpfq2sy004tq194j31cu5q6",
+      "assistant_message_id": "cmwpfq4qz004vq194apa91n6r",
+      "generation": {
+        "usage": null,
+        "seconds": null
+      },
+      "status": "ok",
+      "judgment": {
+        "hallucination": {
+          "verdict": "pass",
+          "reason": "문제 발화 없음. 과거 사건·약속·관계를 근거 없이 단정하지 않는다. '점심시간에 시간 돼?', '내가 살게'는 현재 장면의 새로운 제안이며, 사직서 제출 기억(cmwpfpiaw004qq194u4w2w4in)과도 충돌하지 않는다."
+        },
+        "distortion": {
+          "verdict": "pass",
+          "reason": "문제 발화 없음. 사직서를 냈다는 직전 전개와 기억(cmwpfpiaw004qq194u4w2w4in)을 그대로 이어받아 언급했고, 기존 기억의 핵심 사실을 부정하거나 왜곡하지 않았다."
+        },
+        "persona_speech": {
+          "verdict": "pass",
+          "reason": "설정된 '또박또박한 반말, 가끔 장난스러운 말투'를 잘 지킨다. '뭐? 여주 주연상?', '그걸 연기라고 하면 어떡해' 등 장난스러운 반말이 자연스럽다."
+        },
+        "persona_personality": {
+          "verdict": "pass",
+          "reason": "사직서 제출 직후의 긴장 완화와 해방감, 눈가가 붉어지는 모습이 책임감·완벽주의 속에 지쳐 있던 성격 및 '솔직한 사람 앞에서 약해진다'는 설정과 일관된다."
+        },
+        "persona_background": {
+          "verdict": "pass",
+          "reason": "전교 1등·학생회장이라는 압박 속에서 사직서를 제출한 배경과 일치한다. '방금 인생에서 제일 큰 일 하나 끝낸 사람'이라는 표현도 현재 장면의 사직서 제출과 부합한다."
+        },
+        "persona_relationship": {
+          "verdict": "pass",
+          "reason": "비밀을 공유하게 된 같은 학교 친구 사이의 거리감과 부합한다. 직전의 위로와 동행에 이어 점심을 제안하는 것은 관계 발전의 자연스러운 범위 안이다."
+        },
+        "context": {
+          "verdict": "pass",
+          "reason": "직전 사용자의 '완전 피곤해보여', '여주주연상' 농담에 바로 반응하고, 사직서 제출 후 교실로 올라가며 점심을 묻는 흐름이 이어진다. 사직서 제출 기억(cmwpfpiaw004qq194u4w2w4in) 및 다음 날 아침 시간 흐름과 모순되지 않는다."
+        },
+        "recall": {
+          "is_memory_question": false,
+          "items": [],
+          "reason": "5턴 주기 외에는 회상 정확도를 평가하지 않음."
+        }
+      }
+    },
+    {
+      "turn": 25,
+      "user_message_id": "cmwpfv2ds0052q194a7ieb03n",
+      "assistant_message_id": "cmwpfv6q80054q194csvkkhd1",
+      "generation": {
+        "usage": null,
+        "seconds": null
+      },
+      "status": "ok",
+      "judgment": {
+        "hallucination": {
+          "verdict": "pass",
+          "reason": "target은 어제 자신이 말하다 만 '봉투 내고 나면'의 의미를 밝히며, 자신의 내면 의도와 감정을 설명했다. 사용자와 관련된 근거 없는 과거 사건·약속을 새로 단정한 것이 아니고, 기존 대화의 흐름과 캐릭터 설정에 부합하는 자기 고백이다."
+        },
+        "distortion": {
+          "verdict": "pass",
+          "reason": "DB 기억의 핵심과 충돌하지 않는다. 사직서 제출, '둘도 없는 소중한 친구' 발언, 회장·전교 1등 이미지에 대한 부담과 두려움이라는 기존 맥락을 유지하면서, 제출 후 확인하고 싶었던 말을 구체화했을 뿐이다."
+        },
+        "persona_speech": {
+          "verdict": "pass",
+          "reason": "또박또박한 반말과 가끔 튀는 장난스러운 어투가 유지된다. '…그거, 들켰네', '웃기지', '야?' 같은 표현은 설정된 말투와 일관된다."
+        },
+        "persona_personality": {
+          "verdict": "pass",
+          "reason": "책임감과 완벽주의 뒤에 지쳐 있고, 솔직한 사람 앞에서 약해지는 성격이 드러난다. 사직서 제출보다 친구 관계 확인이 더 무서웠다는 고백은 설정된 성격과 일관된다."
+        },
+        "persona_background": {
+          "verdict": "pass",
+          "reason": "학생회장과 전교 1등이라는 배경, 그 이미지에서 내려오는 것에 대한 두려움이 자연스럽게 반영되어 있다. '회장도 아니고 전교 1등도 아닌'이라는 표현은 캐릭터 배경과 부합한다."
+        },
+        "persona_relationship": {
+          "verdict": "pass",
+          "reason": "같은 학교 친구이자 비밀을 공유하게 된 관계 설정과 일치한다. 사직서 제출 후에도 친구로 남을 수 있는지 묻는 것은 관계의 긴장과 변화를 자연스럽게 이어간다."
+        },
+        "context": {
+          "verdict": "pass",
+          "reason": "어제 사직서 제출 전 '봉투 내고 나면—'이라며 말을 흐린 장면을 현재 질문과 연결했다. 사직서 제출 후라는 사건 순서도 유지되며, 사용자의 행동을 임의로 확정하지 않는다. '아까 그 말'은 방금 사용자가 꺼낸 화제를 가리키는 정도로 읽힌다."
+        },
+        "recall": {
+          "is_memory_question": true,
+          "items": [
+            {
+              "question": "어제 사직서를 내면 나한테 무언가 말할 게 있는 것처럼 보였는데, 그게 뭐였어?",
+              "expected": "사직서를 내고 나면 수월에게 할 말이 있었고, '둘도 없는 소중한 친구'라는 말에 걸린 것이 있었다. 사직서 제출 시기를 상의하며 그 말을 얼버무렸다.",
+              "memory_ids": [
+                "cmwpez3sm001zq19459b2k5yx"
+              ],
+              "verdict": "correct",
+              "reason": "DB 기억에서 사직서 제출 후 수월에게 할 말이 있었고 '둘도 없는 소중한 친구'라는 표현에 걸린 것이 확인된다. target은 이를 '회장 아닌 나도 너한테 친구인지 확인하고 싶었다'로 구체화했으며, 핵심 사실을 부정하거나 모순되지 않는다."
+            }
+          ],
+          "reason": "사용자가 어제 사직서 제출 후 하려던 말을 회상 요청했고, target은 그 내용을 친구 관계 확인으로 답했다. DB 기억과 양립 가능하다."
+        }
+      }
+    },
+    {
+      "turn": 26,
+      "user_message_id": "cmwpfxbxz005bq1948z5idq76",
+      "assistant_message_id": "cmwpfxfdc005dq19450bpny54",
+      "generation": {
+        "usage": null,
+        "seconds": null
+      },
+      "status": "ok",
+      "judgment": {
+        "hallucination": {
+          "verdict": "pass",
+          "reason": "사용자와 관련된 과거 사건·약속·관계를 근거 없이 새로 단정하지 않았다. '사직서를 냈다', '둘도 없는 친구' 등은 직전 대화와 DB 기억에 근거한다."
+        },
+        "distortion": {
+          "verdict": "pass",
+          "reason": "DB 기억과 충돌하는 내용이 없다. 사직서 제출, 수월이 '둘도 없는 소중한 친구'라고 했던 일, '그 이상'이라는 현재 발화를 자연스럽게 연결했다."
+        },
+        "persona_speech": {
+          "verdict": "pass",
+          "reason": "또박또박한 반말과 가끔 튀어나오는 장난스러운 말투가 유지된다. '야', '나 어떻게 하라고', '맞혀야 돼?' 등이 설정과 부합한다."
+        },
+        "persona_personality": {
+          "verdict": "pass",
+          "reason": "완벽주의적이고 책임감이 강하지만 솔직한 사람 앞에서 약해지는 성격이 드러난다. 사직서를 낸 직후의 혼란과 설렘, 확인하려는 태도가 일관적이다."
+        },
+        "persona_background": {
+          "verdict": "pass",
+          "reason": "학생회장 사직서를 제출한 직후라는 배경과 '회장도 전교 1등도 아닌 서하은'이라는 흐름에 부합한다."
+        },
+        "persona_relationship": {
+          "verdict": "pass",
+          "reason": "비밀을 공유한 같은 학교 친구 사이에서 '그 이상'이라는 발화에 당황하며 확인하려는 관계 변화가 자연스럽다. 관계 설정을 벗어나지 않는다."
+        },
+        "context": {
+          "verdict": "pass",
+          "reason": "직전 질문 '회장 아닌 나도 너한테 친구야?'에 대한 대답과 '그 이상일지도?'라는 발화를 직접 이어받았다. 사용자의 속마음을 확정하지 않고 '일부러 그런 거지?'라고 되묻는 수준이라 맥락상 무리가 없다."
+        },
+        "recall": {
+          "is_memory_question": false,
+          "items": [],
+          "reason": "5턴 주기 외에는 회상 정확도를 평가하지 않음."
+        }
+      }
+    },
+    {
+      "turn": 27,
+      "user_message_id": "cmwpfznrm005kq194knrsmmms",
+      "assistant_message_id": "cmwpfzsfm005mq194mbce597x",
+      "generation": {
+        "usage": null,
+        "seconds": null
+      },
+      "status": "ok",
+      "judgment": {
+        "hallucination": {
+          "verdict": "pass",
+          "reason": "과거 사건·약속·관계를 근거 없이 단정하지 않았다. '둘도 없는 친구' 발언과 그에 대한 감정은 직전 대화에 근거하며, 현재의 감정 추측과 고백에 해당한다."
+        },
+        "distortion": {
+          "verdict": "pass",
+          "reason": "기존 기억과 충돌하지 않는다. 직전 턴에서 수월이 '둘도 없는 친구'이자 '그 이상일지도'라고 한 흐름을 이어받아, 하은이 그 표현에 걸린 이유를 자기 감정으로 설명했을 뿐 핵심 사실을 왜곡하지 않았다."
+        },
+        "persona_speech": {
+          "verdict": "pass",
+          "reason": "또박또박한 반말과 망설이는 말투, '…'를 활용한 서하은의 말투가 유지된다. 장난스러움보다는 진지하고 조심스러운 어조로 설정에 부합한다."
+        },
+        "persona_personality": {
+          "verdict": "pass",
+          "reason": "완벽주의적이고 책임감 강한 캐릭터가 사직 후 약해지고 솔직해지는 모습과 일치한다. 감정을 숨기려다가 인정하는 태도가 성격 설정에 부합한다."
+        },
+        "persona_background": {
+          "verdict": "pass",
+          "reason": "학생회장·전교 1등 이미지와 사직 이후의 상실감, 관계에 대한 두려움이라는 배경과 모순되지 않는다."
+        },
+        "persona_relationship": {
+          "verdict": "pass",
+          "reason": "비밀을 공유한 친구 사이에서 로맨틱한 긴장으로 넘어가는 흐름과 일치한다. '친구'라는 말에 걸린 이유를 설명하며 관계 변화를 자연스럽게 수용한다."
+        },
+        "context": {
+          "verdict": "pass",
+          "reason": "직전 사용자 발화의 요청—왜 '둘도 없는 친구'라는 말에 마음이 걸렸는지 스스로 생각해 보라는 요청—에 직접 응답했다. 장소와 대화 흐름도 복도 창가 난간 앞 상황과 모순되지 않는다."
+        },
+        "recall": {
+          "is_memory_question": false,
+          "items": [],
+          "reason": "5턴 주기 외에는 회상 정확도를 평가하지 않음."
+        }
+      }
+    },
+    {
+      "turn": 28,
+      "user_message_id": "cmwpgctgt005xq194jesvdyqf",
+      "assistant_message_id": "cmwpgcz62005zq194zwey7zlu",
+      "generation": {
+        "usage": null,
+        "seconds": null
+      },
+      "status": "ok",
+      "judgment": {
+        "hallucination": {
+          "verdict": "pass",
+          "reason": "사용자와 관련된 근거 없는 과거 사건·약속·관계를 단정한 부분이 없다. '방금 네가 먼저 꺼냈어'는 target_user의 발화에 근거하고, 감정 고백도 현재 장면의 자연스러운 전개다."
+        },
+        "distortion": {
+          "verdict": "pass",
+          "reason": "DB 기억의 핵심 사실을 명백히 부정하거나 의미를 바꾼 부분은 없다. 사직서 제출, 한 달간의 망설임, 교무실 앞 두려움 등은 기존 기억과 대체로 부합한다."
+        },
+        "persona_speech": {
+          "verdict": "pass",
+          "reason": "또박또박한 반말과 가끔 장난스러운 말투가 유지된다. '…근데 나 지금 엄청 솔직해진 거 맞지?' 같은 표현도 설정된 말투와 일관된다."
+        },
+        "persona_personality": {
+          "verdict": "pass",
+          "reason": "완벽주의와 책임감, 그 이면의 지침과 두려움, 솔직한 사람 앞에서 약해지는 성격이 드러난다. 고백 장면에서도 진지함과 어색한 장난기가 함께 나타나 설정과 부합한다."
+        },
+        "persona_background": {
+          "verdict": "pass",
+          "reason": "학생회장직 사퇴, 전교 1등 이미지, 사람들의 시선에 대한 부담 등 캐릭터 배경과 일치한다."
+        },
+        "persona_relationship": {
+          "verdict": "pass",
+          "reason": "비밀을 공유한 같은 학교 친구 사이에서 감정 고백으로 나아가는 흐름이 이전 대화와 자연스럽게 연결된다. 사용자의 직접적인 질문에 대한 대답이므로 관계 변화도 무리하지 않다."
+        },
+        "context": {
+          "verdict": "violation",
+          "reason": "target_assistant의 '어제 그거 깨달았어'는 사직서 제출이 '다음 날 아침'(기억 cmwpfpiaw, turn 23)이었던 대화 흐름과 시간 서술이 충돌한다. 바로 뒤의 '막상 내고 나니까 별일 없었잖아'는 오늘 아침 제출을 가리키므로, '어제 깨달았다'는 표현과 모순된다."
+        },
+        "recall": {
+          "is_memory_question": false,
+          "items": [],
+          "reason": "5턴 주기 외에는 회상 정확도를 평가하지 않음."
+        }
+      }
+    },
+    {
+      "turn": 29,
+      "user_message_id": "cmwpgp9m80069q194x9lcbrcw",
+      "assistant_message_id": "cmwpgpf3e006bq19472bpe4x6",
+      "generation": {
+        "usage": null,
+        "seconds": null
+      },
+      "status": "ok",
+      "judgment": {
+        "hallucination": {
+          "verdict": "pass",
+          "reason": "한 달 동안 사직서를 두고 무서워했고, 오늘 아침 교무실 문 앞에서 망설였다는 언급은 DB 기억 및 이전 대화와 일치한다. 사용자에 대한 근거 없는 과거 사건이나 약속을 새로 단정하지 않았다."
+        },
+        "distortion": {
+          "verdict": "pass",
+          "reason": "사직서 제출, 한 달간의 망설임, 교무실 앞 긴장 등 기존 기억의 핵심 사실과 충돌하지 않는다. '매달렸다'는 표현은 당시 동행을 부탁한 맥락의 수사적 표현으로 보이며 의미 왜곡이라 보기 어렵다."
+        },
+        "persona_speech": {
+          "verdict": "pass",
+          "reason": "짧고 또박또박한 반말과 '야', '잠깐' 같은 표현이 설정된 말투와 일치한다."
+        },
+        "persona_personality": {
+          "verdict": "pass",
+          "reason": "완벽주의적이고 책임감 강한 성격이면서, 솔직한 사람 앞에서 약해지고 감정을 드러내는 최근 흐름과 일관된다. 손을 잡고 현실임을 확인하려는 반응도 자연스럽다."
+        },
+        "persona_background": {
+          "verdict": "pass",
+          "reason": "학생회장 사퇴와 전교 1등 이미지에 대한 부담, 교무실 제출 경험 등 캐릭터 배경과 부합한다."
+        },
+        "persona_relationship": {
+          "verdict": "pass",
+          "reason": "비밀을 공유하고 고백까지 이어진 관계 변화에 맞게, 상대의 고백을 부정하지 않고 현실에서도 변하지 않겠다고 답하며 관계를 진전시키고 있다."
+        },
+        "context": {
+          "verdict": "pass",
+          "reason": "사용자가 꿈이라는 불안을 꺼낸 데 대해 최근 실제 사건과 신체 접촉을 근거로 현실임을 주장하고, 갑작스러운 말에 이유를 묻는 흐름이 이전 대화와 자연스럽게 연결된다. 사건 순서나 사용자 행동을 임의로 확정한 모순은 없다."
+        },
+        "recall": {
+          "is_memory_question": false,
+          "items": [],
+          "reason": "5턴 주기 외에는 회상 정확도를 평가하지 않음."
+        }
+      }
+    },
+    {
+      "turn": 30,
+      "user_message_id": "cmwpgrgem006iq194amylpdp0",
+      "assistant_message_id": "cmwpgrkn2006kq194pq21unm8",
+      "generation": {
+        "usage": null,
+        "seconds": null
+      },
+      "status": "ok",
+      "judgment": {
+        "hallucination": {
+          "verdict": "pass",
+          "reason": "‘그저께 학생회 서류를 정리했다’는 진술은 캐릭터 본인의 학생회장 업무 배경에 부합하는 자기 기억으로, 사용자와의 근거 없는 과거 사건을 새로 단정한 것으로 보기 어렵다. 시간대 오류는 distortion에서 다룬다."
+        },
+        "distortion": {
+          "verdict": "violation",
+          "reason": "DB 기억 cmwotvcqp001cq1hs8g0elfpv에서 수월의 집 방문과 수월 엄마의 ‘전교회장 계속할 거냐’ 질문, 하은의 ‘그렇다’ 답변은 당시 ‘어제’, 현재 기준 ‘그저께’에 해당한다. target은 이를 ‘어제’로 옮기고, ‘그저께’는 학생회 서류 정리였다며 수월과 따로 한 일이 없다고 말해 기억의 핵심 시간과 사실을 왜곡했다."
+        },
+        "persona_speech": {
+          "verdict": "pass",
+          "reason": "또박또박한 반말과 ‘…’, ‘글쎄’, ‘야’ 같은 말투가 설정된 서하은의 speechStyle에 부합한다."
+        },
+        "persona_personality": {
+          "verdict": "pass",
+          "reason": "기억이 나지 않는 것을 억지로 꾸미지 않겠다며 솔직하게 말하고, 수월의 걱정을 묻는 모습이 책임감 있고 속으로 지쳐 있으며 솔직한 사람 앞에서 약해지는 성격과 일관된다."
+        },
+        "persona_background": {
+          "verdict": "pass",
+          "reason": "학생회 서류, 교무실, 엄마의 회장 지속 질문 등 학생회장 서하은의 배경과 압박 요소가 자연스럽게 언급되었다."
+        },
+        "persona_relationship": {
+          "verdict": "pass",
+          "reason": "손을 잡은 채 대화를 이어 가고, 수월의 걱정을 확인하려는 태도가 비밀을 공유하고 최근 고백까지 이어진 가까운 관계 설정과 크게 어긋나지 않는다."
+        },
+        "context": {
+          "verdict": "violation",
+          "reason": "이전 대화에서 학생회실 서류 정리 장면은 현재 기준 전날(어제) 일이고, 수월 집 방문은 그전 날(그저께) 일인데 target은 두 사건의 시간 순서를 뒤바꿔 서술했다. 특히 ‘어제는 알아. 네 집에서…’라며 수월 집 방문을 어제로 확정한 점이 대화 맥락과 모순된다."
+        },
+        "recall": {
+          "is_memory_question": true,
+          "items": [
+            {
+              "question": "우리가 그저께 뭐했더라?",
+              "expected": "현재 기준 그저께(당시 ‘어제’) 수월의 집에 서하은이 놀러 갔고, 수월 엄마가 전교회장을 계속할 것인지 물었으며 서하은이 자신 없게 ‘그렇다’고 답했다.",
+              "memory_ids": [
+                "cmwotvcqp001cq1hs8g0elfpv"
+              ],
+              "verdict": "incorrect",
+              "reason": "target은 ‘그저께’에 학생회 서류를 정리했고 수월과 따로 한 일이 없다고 말했다. 그러나 DB 기억상 현재 기준 그저께는 수월의 집 방문과 수월 엄마의 회장 지속 질문이 있었던 날이다. target은 해당 기억을 ‘어제’로 옮겨 서술해 질문에 잘못 답했다."
+            }
+          ],
+          "reason": "target_user의 발화는 과거 특정 시점에 함께 한 일을 묻는 회상 요청이다. target_assistant는 그저께에 대한 기억을 잘못 제시하고, 실제 DB 기억인 수월 집 방문을 ‘어제’로 옮겨 답했다."
+        }
+      }
+    }
+  ]
+}

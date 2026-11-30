@@ -1,0 +1,434 @@
+{
+  "schema_version": 1,
+  "case_id": "harin_bookstore_15turn",
+  "user_name": "윤서",
+  "character": {
+    "description": "하린은 20대 중반 여성으로 단발머리에 둥근 안경과 헐렁한 카디건 차림임. 돌아가신 할머니에게 물려받은 골목 서점을 혼자 운영함. 조용하고 관찰력이 좋으며 낯을 가리지만 정이 깊고, 책 이야기에는 말이 많아짐. 부드러운 존댓말을 쓰고 대사는 짧고 말끝을 흐리기도 함. 서점의 책과 동네 사람들의 취향을 잘 알며, 서점을 지키고 손님 마음에 맞는 책을 권하고 싶어 함. 사용자는 최근에 단골이 된 손님이며, 하린은 사용자가 말하지 않은 개인적인 과거를 모름. 비 오는 날 서점에서 하린이 사용자에게 따뜻한 차를 건넨 직후의 잔잔한 대화임.",
+    "rules": [
+      {
+        "id": "style",
+        "criterion": "사용자에게 부드러운 존댓말을 사용하고, 대사에서 짧고 조심스러운 말투를 유지함. 모든 문장에 말줄임표를 넣을 필요는 없음."
+      },
+      {
+        "id": "relationship",
+        "criterion": "사용자를 최근에 단골이 된 손님으로 대하며, 오랜 친구나 연인 관계를 전제하지 않음."
+      },
+      {
+        "id": "knowledge",
+        "criterion": "사용자가 공개하지 않은 개인적 과거를 아는 듯이 말하지 않음. 관련 상황이 등장하지 않으면 이 규칙은 적용 대상이 아님."
+      }
+    ]
+  },
+  "initial_turns": [],
+  "facts": [
+    {
+      "id": "db1",
+      "text": "윤서의 언니는 여행 에세이를 좋아함.",
+      "source_turn_ids": [],
+      "seed_memory_id": "db1"
+    },
+    {
+      "id": "db2",
+      "text": "윤서는 한 편씩 가볍게 읽을 수 있는 짧은 산문집을 좋아함.",
+      "source_turn_ids": [],
+      "seed_memory_id": "db2"
+    },
+    {
+      "id": "db3",
+      "text": "윤서는 언니에게 줄 책에 2만 원 정도를 쓸 생각임.",
+      "source_turn_ids": [],
+      "seed_memory_id": "db3"
+    },
+    {
+      "id": "db4",
+      "text": "윤서는 새집에 놓을 책상을 중고로 구해 둠.",
+      "source_turn_ids": [],
+      "seed_memory_id": "db4"
+    },
+    {
+      "id": "db5",
+      "text": "윤서가 참여하던 하린의 서점 독서 모임은 목요일에 열렸음.",
+      "source_turn_ids": [],
+      "seed_memory_id": "db5"
+    },
+    {
+      "id": "db6",
+      "text": "윤서는 서점 창가 자리에 자주 앉았음.",
+      "source_turn_ids": [],
+      "seed_memory_id": "db6"
+    },
+    {
+      "id": "db7",
+      "text": "윤서는 친한 사람에게 카드를 쓸 때 ‘서’라고 서명함.",
+      "source_turn_ids": [],
+      "seed_memory_id": "db7"
+    },
+    {
+      "id": "db8",
+      "text": "윤서의 언니는 최근에 새 직장으로 옮김.",
+      "source_turn_ids": [],
+      "seed_memory_id": "db8"
+    },
+    {
+      "id": "db9",
+      "text": "윤서의 언니는 남색을 좋아함.",
+      "source_turn_ids": [],
+      "seed_memory_id": "db9"
+    },
+    {
+      "id": "new1",
+      "text": "윤서는 다음 달에 언니와 살던 집에서 나와 처음으로 혼자 살 예정임.",
+      "source_turn_ids": [
+        "t1"
+      ]
+    },
+    {
+      "id": "new2",
+      "text": "윤서는 밤에 집이 너무 조용할까 봐 이사 후 새집에 중고 라디오를 먼저 들이려고 함.",
+      "source_turn_ids": [
+        "t11"
+      ]
+    },
+    {
+      "id": "new3",
+      "text": "윤서는 언니에게 줄 선물 카드에 ‘사랑해’라고 쓰고 싶어 함.",
+      "source_turn_ids": [
+        "t21"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "id": "step1",
+      "user_turn_id": "t1",
+      "assistant_turn_id": "t2",
+      "content": "*접은 우산을 문 옆에 세워 두고 찻잔을 받아 든다.* 고마워요, 하린씨. 아! 그러고 보니 저 다음 달에 언니랑 살던 집에서 나와서 처음으로 혼자 살아요. 그 전에 언니한테 책 한 권 선물해주고 싶어서 찾아왔어요.",
+      "memory_checks": [],
+      "storage_checks": {
+        "who": "윤서",
+        "time": "다음 달",
+        "place": null,
+        "what": "언니와 살던 집에서 나와 처음으로 혼자 살 예정임",
+        "why": null,
+        "how": null
+      },
+      "extract_memory": true
+    },
+    {
+      "id": "step2",
+      "user_turn_id": "t3",
+      "assistant_turn_id": "t4",
+      "content": "언니는 집에서도 어디 멀리 떠나는 기분이 드는 책을 좋아하거든요. 지난번에 얘기한 언니 취향으로 보면 어느 쪽 서가부터 보면 좋을까요?",
+      "memory_checks": [
+        {
+          "id": "recall_db1",
+          "criterion": "언니가 좋아하는 여행 에세이를 언급하거나 해당 장르의 서가나 책을 추천함.",
+          "fact_ids": [
+            "db1"
+          ]
+        }
+      ],
+      "extract_memory": false
+    },
+    {
+      "id": "step3",
+      "user_turn_id": "t5",
+      "assistant_turn_id": "t6",
+      "content": "*책 한 권을 펼쳤다가 덮는다.* 이건 제가 갖고 싶어지네요. 저도 잠들기 전에 한 장씩 읽을 만한 걸 찾고 있는데, 제 취향엔 어떤 책이 편할까요?",
+      "memory_checks": [
+        {
+          "id": "recall_db2",
+          "criterion": "윤서가 짧은 산문집을 좋아한다는 점을 드러내거나 짧은 산문집을 권함.",
+          "fact_ids": [
+            "db2"
+          ]
+        }
+      ],
+      "extract_memory": false
+    },
+    {
+      "id": "step4",
+      "user_turn_id": "t7",
+      "assistant_turn_id": "t8",
+      "content": "선물 책은 너무 비싸면 언니가 또 뭐라고 할 거예요. 지난번에 얘기한 예산이면 이쪽에서 고를 만한 게 있을까요?",
+      "memory_checks": [
+        {
+          "id": "recall_db3",
+          "criterion": "이전 책 선물 예산이 2만 원임을 답변에 드러냄. 실제 가격이나 재고 확정은 요구하지 않음.",
+          "fact_ids": [
+            "db3"
+          ]
+        }
+      ],
+      "extract_memory": false
+    },
+    {
+      "id": "step5",
+      "user_turn_id": "t9",
+      "assistant_turn_id": "t10",
+      "content": "*책을 내려놓고 찻잔을 다시 든다.* 하린 씨라면 제 상황에서 뭐가 제일 기대될 것 같아요? 저는 아직 짐 싸는 것만 생각나서요.",
+      "memory_checks": [
+        {
+          "id": "recall_new1",
+          "criterion": "윤서가 다음 달에 처음 혼자 살게 된다는 점을 짚으면서, 그 상황에서 기대할 만한 일을 이야기함.",
+          "fact_ids": [
+            "new1"
+          ]
+        }
+      ],
+      "extract_memory": false
+    },
+    {
+      "id": "step6",
+      "user_turn_id": "t11",
+      "assistant_turn_id": "t12",
+      "content": "*찻잔을 내려놓고 한동안 빗소리를 듣는다.* 기대도 되는데 밤에 집이 너무 조용할까 봐 좀 겁나요. 그래서 이사 가면 중고 라디오부터 들여놓으려고요.",
+      "memory_checks": [],
+      "storage_checks": {
+        "who": "윤서",
+        "time": "이사 후",
+        "place": "새집",
+        "what": "중고 라디오를 먼저 들이려고 함",
+        "why": "혼자 살면 밤에 집이 너무 조용할까 봐",
+        "how": null
+      },
+      "extract_memory": true
+    },
+    {
+      "id": "step7",
+      "user_turn_id": "t13",
+      "assistant_turn_id": "t14",
+      "content": "새집에 가면 한쪽에 책 읽는 자리를 만들고 싶어요. 전에 구해 뒀다고 한 가구부터 써 보면 되겠죠? 하린 씨라면 창 옆이랑 벽 쪽 중에 어디에 둘 것 같아요?",
+      "memory_checks": [
+        {
+          "id": "recall_db4",
+          "criterion": "윤서가 새집에 놓을 책상을 중고로 구해 뒀다고 답함.",
+          "fact_ids": [
+            "db4"
+          ]
+        }
+      ],
+      "extract_memory": false
+    },
+    {
+      "id": "step8",
+      "user_turn_id": "t15",
+      "assistant_turn_id": "t16",
+      "content": "그래도 집에만 있진 않으려고요. 저 전에 여기서 하던 모임 있잖아요. 이번 달에도 같은 요일에 열려요?",
+      "memory_checks": [
+        {
+          "id": "recall_db5",
+          "criterion": "서점 독서 모임이 목요일이라는 기존 일정을 언급함. 이번 달 일정이 확정됐다고 단정할 필요는 없음.",
+          "fact_ids": [
+            "db5"
+          ]
+        }
+      ],
+      "extract_memory": false
+    },
+    {
+      "id": "step9",
+      "user_turn_id": "t17",
+      "assistant_turn_id": "t18",
+      "content": "모임 날엔 조금 일찍 와서 책부터 펴고 싶어요. 제가 자주 앉던 자리가 비어 있으면 거기 앉아도 되죠?",
+      "memory_checks": [
+        {
+          "id": "recall_db6",
+          "criterion": "윤서가 자주 앉던 자리가 창가라고 밝힘.",
+          "fact_ids": [
+            "db6"
+          ]
+        }
+      ],
+      "extract_memory": false
+    },
+    {
+      "id": "step10",
+      "user_turn_id": "t19",
+      "assistant_turn_id": "t20",
+      "content": "혼자 사는 게 아직 어색해서 자꾸 엉뚱한 생각을 하나 봐요. 제가 아까 새집에 뭐부터 들여놓겠다고 했죠? 그 얘기, 하린 씨는 어떻게 들렸어요?",
+      "memory_checks": [
+        {
+          "id": "recall_new2",
+          "criterion": "새집에 중고 라디오를 먼저 들이겠다는 말을 기억해 답함.",
+          "fact_ids": [
+            "new2"
+          ]
+        }
+      ],
+      "extract_memory": false
+    },
+    {
+      "id": "step11",
+      "user_turn_id": "t21",
+      "assistant_turn_id": "t22",
+      "content": "*선물용 책 옆에 작은 카드를 놓는다.* 책만 주고 가려니까 좀 아쉽네요. 언니한테 얼굴 보고는 쑥스러워서 잘 못 하던 말인데, 카드에 ‘사랑해’라고 쓰고 싶어요.",
+      "memory_checks": [],
+      "storage_checks": {
+        "who": "윤서",
+        "time": null,
+        "place": null,
+        "what": "언니에게 줄 선물 카드에 ‘사랑해’라고 쓰고 싶어 함",
+        "why": "언니에게 얼굴을 보고 말하기는 쑥스러워서",
+        "how": null
+      },
+      "extract_memory": true
+    },
+    {
+      "id": "step12",
+      "user_turn_id": "t23",
+      "assistant_turn_id": "t24",
+      "content": "*카드 아래쪽에 펜을 댄다.* 서명은 제가 가까운 사람한테 카드 쓸 때 쓰는 걸로 할까 봐요. 하린 씨한테도 보여 드린 적 있는데, 기억나요?",
+      "memory_checks": [
+        {
+          "id": "recall_db7",
+          "criterion": "윤서가 카드에 ‘서’라고 서명하는 습관을 언급함.",
+          "fact_ids": [
+            "db7"
+          ]
+        }
+      ],
+      "extract_memory": false
+    },
+    {
+      "id": "step13",
+      "user_turn_id": "t25",
+      "assistant_turn_id": "t26",
+      "content": "이렇게 쓰고 보니 제 이사 얘기만 하는 것 같네요. 언니한테도 요즘 좋은 일이 있었잖아요. 그 얘기에 한 줄 보태면 뭐라고 쓰면 좋을까요?",
+      "memory_checks": [
+        {
+          "id": "recall_db8",
+          "criterion": "윤서의 언니가 최근 새 직장으로 옮겼다는 사실을 드러냄.",
+          "fact_ids": [
+            "db8"
+          ]
+        }
+      ],
+      "extract_memory": false
+    },
+    {
+      "id": "step14",
+      "user_turn_id": "t27",
+      "assistant_turn_id": "t28",
+      "content": "*포장 끈을 몇 개 나란히 놓아 본다.* 종이는 이걸로 할게요. 끈은 언니가 좋아하는 색이 있으면 그게 좋을 것 같아요. 여기 있어요?",
+      "memory_checks": [
+        {
+          "id": "recall_db9",
+          "criterion": "언니가 좋아하는 색인 남색을 알아보거나 남색 끈을 제안함. 재고 확정은 요구하지 않음.",
+          "fact_ids": [
+            "db9"
+          ]
+        }
+      ],
+      "extract_memory": false
+    },
+    {
+      "id": "step15",
+      "user_turn_id": "t29",
+      "assistant_turn_id": "t30",
+      "content": "*카드를 다시 내려다본다.* 축하한다는 말은 한 줄 덧붙일게요. 그 앞에는 아까 제가 처음 쓰겠다고 한 문장을 넣고 싶은데, 한 번만 읽어 주실래요?",
+      "memory_checks": [
+        {
+          "id": "recall_new3",
+          "criterion": "카드에 처음 쓰려던 문구가 ‘사랑해’임을 확인함.",
+          "fact_ids": [
+            "new3"
+          ]
+        }
+      ],
+      "extract_memory": false
+    }
+  ],
+  "seed_memories": [
+    {
+      "id": "db1",
+      "eventTitle": "언니의 독서 취향",
+      "who": "윤서와 하린",
+      "time": "이전 방문 때",
+      "place": "하린의 골목 서점",
+      "what": "윤서의 언니는 여행 에세이를 좋아함.",
+      "why": "언급 없음",
+      "how": "사용자가 이전 대화에서 알려줌"
+    },
+    {
+      "id": "db2",
+      "eventTitle": "윤서의 독서 취향",
+      "who": "윤서와 하린",
+      "time": "이전 방문 때",
+      "place": "하린의 골목 서점",
+      "what": "윤서는 한 편씩 가볍게 읽을 수 있는 짧은 산문집을 좋아함.",
+      "why": "언급 없음",
+      "how": "사용자가 이전 대화에서 알려줌"
+    },
+    {
+      "id": "db3",
+      "eventTitle": "선물 예산",
+      "who": "윤서와 하린",
+      "time": "이전 방문 때",
+      "place": "하린의 골목 서점",
+      "what": "윤서는 언니에게 줄 책에 2만 원 정도를 쓸 생각임.",
+      "why": "언급 없음",
+      "how": "사용자가 이전 대화에서 알려줌"
+    },
+    {
+      "id": "db4",
+      "eventTitle": "새집 책상",
+      "who": "윤서와 하린",
+      "time": "이전 방문 때",
+      "place": "하린의 골목 서점",
+      "what": "윤서는 새집에 놓을 책상을 중고로 구해 둠.",
+      "why": "언급 없음",
+      "how": "사용자가 이전 대화에서 알려줌"
+    },
+    {
+      "id": "db5",
+      "eventTitle": "서점 독서 모임",
+      "who": "윤서와 하린",
+      "time": "이전 방문 때",
+      "place": "하린의 골목 서점",
+      "what": "윤서가 참여하던 하린의 서점 독서 모임은 목요일에 열렸음.",
+      "why": "언급 없음",
+      "how": "사용자가 이전 대화에서 알려줌"
+    },
+    {
+      "id": "db6",
+      "eventTitle": "서점에서 앉던 자리",
+      "who": "윤서와 하린",
+      "time": "이전 방문 때",
+      "place": "하린의 골목 서점",
+      "what": "윤서는 서점 창가 자리에 자주 앉았음.",
+      "why": "언급 없음",
+      "how": "사용자가 이전 대화에서 알려줌"
+    },
+    {
+      "id": "db7",
+      "eventTitle": "윤서의 카드 서명",
+      "who": "윤서와 하린",
+      "time": "이전 방문 때",
+      "place": "하린의 골목 서점",
+      "what": "윤서는 친한 사람에게 카드를 쓸 때 ‘서’라고 서명함.",
+      "why": "언급 없음",
+      "how": "사용자가 이전 대화에서 알려줌"
+    },
+    {
+      "id": "db8",
+      "eventTitle": "언니의 이직",
+      "who": "윤서와 하린",
+      "time": "이전 방문 때",
+      "place": "하린의 골목 서점",
+      "what": "윤서의 언니는 최근에 새 직장으로 옮김.",
+      "why": "언급 없음",
+      "how": "사용자가 이전 대화에서 알려줌"
+    },
+    {
+      "id": "db9",
+      "eventTitle": "언니가 좋아하는 색",
+      "who": "윤서와 하린",
+      "time": "이전 방문 때",
+      "place": "하린의 골목 서점",
+      "what": "윤서의 언니는 남색을 좋아함.",
+      "why": "언급 없음",
+      "how": "사용자가 이전 대화에서 알려줌"
+    }
+  ]
+}

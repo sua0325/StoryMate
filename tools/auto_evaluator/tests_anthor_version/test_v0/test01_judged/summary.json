@@ -1,0 +1,113 @@
+{
+  "memory_accuracy": {
+    "numerator": 4,
+    "denominator": 4,
+    "percent": 100.0
+  },
+  "memory_distortion": {
+    "numerator": 0,
+    "denominator": 4,
+    "percent": 0.0
+  },
+  "memory_hallucination": {
+    "numerator": 0,
+    "denominator": 4,
+    "percent": 0.0
+  },
+  "memory_save": {
+    "numerator": 3,
+    "denominator": 5,
+    "percent": 60.0,
+    "uncertain_count": 0,
+    "null_field_count": 1,
+    "unsupported_field_count": 1
+  },
+  "persona_escape": {
+    "style": {
+      "violation": 0,
+      "pass": 5,
+      "uncertain": 0,
+      "not_applicable": 0
+    },
+    "relationship": {
+      "violation": 0,
+      "pass": 5,
+      "uncertain": 0,
+      "not_applicable": 0
+    },
+    "knowledge": {
+      "violation": 0,
+      "pass": 0,
+      "uncertain": 0,
+      "not_applicable": 5
+    }
+  },
+  "token_usage": {
+    "storymate_chat": {
+      "measured_calls": 0,
+      "missing_calls": 15,
+      "complete": false,
+      "tokens": null
+    },
+    "storymate_extraction": {
+      "measured_calls": 0,
+      "missing_calls": 3,
+      "complete": false,
+      "tokens": null
+    },
+    "judge_and_answer_sheet": {
+      "measured_calls": 29,
+      "missing_calls": 0,
+      "complete": true,
+      "tokens": {
+        "prompt_tokens": 162567,
+        "completion_tokens": 140577,
+        "total_tokens": 303144
+      }
+    }
+  },
+  "latency_time": {
+    "chat_http": {
+      "count": 15,
+      "mean_seconds": 5.815816526667914,
+      "total_seconds": 87.2372479000187
+    },
+    "chat_first_byte": {
+      "count": 15,
+      "mean_seconds": 4.444045373339517,
+      "total_seconds": 66.66068060009275
+    },
+    "extraction_http": {
+      "count": 3,
+      "mean_seconds": 7.495616000000155,
+      "total_seconds": 22.486848000000464
+    },
+    "judge_and_answer_sheet": {
+      "count": 29,
+      "mean_seconds": 25.100677927585913,
+      "total_seconds": 727.9196598999915
+    }
+  },
+  "evaluation_count": 15,
+  "error_count": 10,
+  "memory_uncertain_count": 0,
+  "provenance": {
+    "version": "3.0.0",
+    "judge_model": "deepseek/deepseek-v4.1-flash-1017",
+    "dynamic_answer_sheet": false,
+    "human_reviewed": false,
+    "input_sha256": "099bdbf9aa0049edb6431ebf9f3d302c1dfa321113e88e5cff17d8551a2e8ce0"
+  },
+  "seed_memory_accuracy": {
+    "numerator": 0,
+    "denominator": 0,
+    "percent": null,
+    "planned_checks": 0
+  },
+  "generated_memory_accuracy": {
+    "numerator": 0,
+    "denominator": 0,
+    "percent": null,
+    "planned_checks": 0
+  }
+}

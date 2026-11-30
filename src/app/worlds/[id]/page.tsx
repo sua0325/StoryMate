@@ -11,5 +11,5 @@ export default async function EditWorld({ params }: { params: Promise<{ id: stri
   const userId = await getUserId();
   const w = await prisma.worldSetting.findFirst({ where: { id, ownerId: userId } });
   if (!w) notFound();
-  return <WorldEditor id={w.id} initial={{ name: w.name, data: normalizeWorld(w.data) }} />;
+  return <WorldEditor id={w.id} creationWizard initial={{ name: w.name, data: normalizeWorld(w.data) }} />;
 }

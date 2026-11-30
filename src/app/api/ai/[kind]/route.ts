@@ -1,5 +1,5 @@
-import { NextResponse } from "next/server";
-import { z } from "zod";
+import { NextResponse } from "next/server"; // 서버가 화면 쪽에 응답을 보낼 때 사용하는 도구
+import { z } from "zod"; // 요청으로 들어온 값의 자료형과 길이를 검사하는 zod 라이브러리
 import { getUserId } from "@/lib/auth";
 import { guard, readJson, fail } from "@/lib/api";
 import { generateJson } from "@/lib/llm";
@@ -7,8 +7,9 @@ import { normalizeCharacterDraft, normalizePlot, normalizeWorld, str } from "@/l
 
 type Ctx = { params: Promise<{ kind: string }> };
 
+// 화면에서 보내는 입력값 검사
 const Body = z.object({
-  idea: z.string().max(4000).default(""),
+  idea: z.string().max(4000).default(""), 
   instruction: z.string().max(2000).optional(),
   genre: z.string().max(20).optional(),
   current: z.unknown().optional(),

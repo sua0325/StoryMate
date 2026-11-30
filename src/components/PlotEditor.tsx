@@ -1,6 +1,6 @@
 "use client";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { api } from "@/lib/client";
 import { GENRES } from "@/lib/fields";
 import type { PlotData } from "@/lib/schemas";
@@ -10,6 +10,7 @@ import { useToast } from "./Toast";
 type Kind = "storychat" | "plot";
 type StrKey = "oneLine" | "genre" | "setting" | "tone" | "startSituation" | "relationships" | "conflict" | "intro" | "development" | "crisis" | "climax" | "ending" | "rules" | "firstScene" | "characterRole";
 type Link = { characterId: string; role: string };
+const EDIT_STEPS = ["기본 정보", "등장인물", "갈등·전개", "규칙·장면"];
 
 export default function PlotEditor({ id, initial, characters }: {
   id?: string;
@@ -26,6 +27,8 @@ export default function PlotEditor({ id, initial, characters }: {
   const [busy, setBusy] = useState(false);
   const [aiBusy, setAiBusy] = useState(false);
   const [startChar, setStartChar] = useState("");
+  const [step, setStep] = useState(0);
+  const dragStartX = useRef<number | null>(null);
   const { show, node } = useToast();
 
   const setS = (k: StrKey, val: string) => setD((p) => ({ ...p, [k]: val }));
@@ -98,77 +101,123 @@ export default function PlotEditor({ id, initial, characters }: {
   return (
     <div className="mx-auto max-w-2xl space-y-4">
       <div className="flex items-center justify-between gap-2">
-        <h1 className="text-xl font-bold">{id ? "플롯 편집" : kind === "storychat" ? "스토리챗 플롯 만들기" : "플롯 만들기"}</h1>
+        <h1 className="text-xl font-bold">{id ? "플롯 편집" : kind === "storychat" ? "AI와 플롯 만들기" : "플롯 직접 만들기"}</h1>
         <Select value={kind} onChange={(e) => setKind(e.target.value as Kind)} style={{ width: "auto" }}>
-          <option value="storychat">스토리챗 플롯 (AI와 함께)</option>
-          <option value="plot">플롯 (구조 직접 설계)</option>
+          <option value="storychat">AI와 플롯 만들기</option>
+          <option value="plot">플롯 직접 만들기</option>
         </Select>
       </div>
 
-      <Section title="✨ AI와 플롯 만들기" hint="아이디어를 입력하면 개요, 인물, 갈등, 주요 사건, 시작 장면을 제안합니다. 결과는 아래에서 수정하고 저장해야 확정됩니다.">
-        <TextArea rows={3} value={idea} onChange={(e) => setIdea(e.target.value)} placeholder="예: 폐교된 학교에서 매일 밤 울리는 종소리의 비밀을 쫓는 이야기" />
-        <div className="flex flex-wrap gap-2">
-          <Select value={d.genre} onChange={(e) => setS("genre", e.target.value)} style={{ width: "auto" }}>
-            <option value="">장르 선택</option>
-            {GENRES.map((g) => <option key={g}>{g}</option>)}
-          </Select>
-          <Btn onClick={() => ai(false)} disabled={aiBusy}>{aiBusy ? "AI가 만드는 중…" : "AI로 플롯 생성"}</Btn>
-        </div>
-        {hasContent && (
-          <div className="space-y-2 border-t border-zinc-800 pt-3">
+      {kind === "storychat" && (
+        id ? (
+          <div className="space-y-2">
             <TextInput value={instruction} onChange={(e) => setInstruction(e.target.value)} placeholder="AI에게 수정 요청: 예) 결말을 비극으로, 갈등을 더 강하게" />
-            <Btn variant="ghost" onClick={() => ai(true)} disabled={aiBusy}>AI에게 수정 요청</Btn>
+            <Btn variant="ghost" onClick={() => ai(true)} disabled={aiBusy}>{aiBusy ? "AI가 수정하는 중…" : "AI에게 수정 요청"}</Btn>
           </div>
-        )}
-      </Section>
-
-      <Section title="기본 정보">
-        <Field label="제목 *"><TextInput value={title} maxLength={80} onChange={(e) => setTitle(e.target.value)} /></Field>
-        {T("oneLine", kind === "storychat" ? "이야기 개요" : "한 줄 소개", 2)}
-        <Field label="장르">
-          <Select value={d.genre} onChange={(e) => setS("genre", e.target.value)}>
-            <option value="">선택 안 함</option>
-            {GENRES.map((g) => <option key={g}>{g}</option>)}
-          </Select>
-        </Field>
-        {T("setting", "배경 / 세계관", 3)}
-        {kind === "storychat" && <>{T("tone", "분위기와 문체", 2)}{T("startSituation", "시작 상황", 3)}</>}
-      </Section>
-
-      <Section title="등장인물과 관계">
-        <ObjectList label="주요 등장인물" items={d.characters} fields={[{ key: "name", label: "이름" }, { key: "role", label: "역할" }, { key: "desc", label: "설명", rows: 2 }]}
-          onChange={(v) => setD((p) => ({ ...p, characters: v as PlotData["characters"] }))} />
-        {T("relationships", "인물 간 관계", 3)}
-        <div className="space-y-2">
-          <div className="text-sm font-medium text-zinc-300">이 플롯에 연결할 캐릭터 (대화 시작 때 사용)</div>
-          {characters.length === 0 && <p className="text-xs text-zinc-500">아직 캐릭터가 없습니다. 먼저 캐릭터를 만들어 주세요.</p>}
-          {characters.map((c) => {
-            const l = links.find((x) => x.characterId === c.id);
-            return (
-              <div key={c.id} className="flex items-center gap-2">
-                <label className="flex w-36 shrink-0 items-center gap-2 text-sm"><input type="checkbox" checked={linkedIds.includes(c.id)} onChange={() => toggle(c.id)} /> <span className="truncate">{c.name}</span></label>
-                {l && <TextInput placeholder="이 캐릭터가 맡을 역할" value={l.role} onChange={(e) => setLinks((p) => p.map((x) => (x.characterId === c.id ? { ...x, role: e.target.value } : x)))} />}
+        ) : (
+          <Section title="✨ AI와 플롯 만들기" hint="아이디어를 입력하면 개요, 인물, 갈등, 주요 사건, 시작 장면을 제안합니다. 결과는 아래에서 수정하고 저장해야 확정됩니다.">
+            <TextArea rows={3} value={idea} onChange={(e) => setIdea(e.target.value)} placeholder="예: 폐교된 학교에서 매일 밤 울리는 종소리의 비밀을 쫓는 이야기" />
+            <div className="flex flex-wrap gap-2">
+              <Select value={d.genre} onChange={(e) => setS("genre", e.target.value)} style={{ width: "auto" }}>
+                <option value="">장르 선택</option>
+                {GENRES.map((g) => <option key={g}>{g}</option>)}
+              </Select>
+              <Btn onClick={() => ai(false)} disabled={aiBusy}>{aiBusy ? "AI가 만드는 중…" : "AI로 플롯 생성"}</Btn>
+            </div>
+            {hasContent && (
+              <div className="space-y-2 border-t border-zinc-700 pt-3">
+                <TextInput value={instruction} onChange={(e) => setInstruction(e.target.value)} placeholder="AI에게 수정 요청: 예) 결말을 비극으로, 갈등을 더 강하게" />
+                <Btn variant="ghost" onClick={() => ai(true)} disabled={aiBusy}>AI에게 수정 요청</Btn>
               </div>
-            );
-          })}
-        </div>
-      </Section>
+            )}
+          </Section>
+        )
+      )}
 
-      <Section title="갈등과 전개">
-        {T("conflict", "핵심 갈등", 3)}
-        {kind === "plot" && <>{T("intro", "발단")}{T("development", "전개")}{T("crisis", "위기")}{T("climax", "절정")}{T("ending", "결말 방향")}</>}
-        <StringList label="주요 사건 (시간순)" items={d.keyEvents} onChange={(v) => setD((p) => ({ ...p, keyEvents: v }))} placeholder="사건 한 줄" />
-        {kind === "storychat" && T("ending", "결말 방향 (선택)", 2)}
-      </Section>
+      <nav aria-label="플롯 작성 단계" className="py-2">
+        <ol className="flex items-center justify-center gap-2">
+          {EDIT_STEPS.map((label, index) => (
+            <li key={label}>
+              <button type="button" onClick={() => setStep(index)} aria-label={`${index + 1}단계: ${label}`} aria-current={step === index ? "step" : undefined}
+                className={`h-2.5 rounded-full transition-all ${step === index ? "w-5 bg-brand-fill" : "w-2.5 bg-zinc-600 hover:bg-zinc-400"}`} />
+            </li>
+          ))}
+        </ol>
+      </nav>
 
-      <Section title="규칙과 첫 장면">
-        {T("rules", "이야기의 규칙", 3, "예: 마법은 낮에는 쓸 수 없다")}
-        {T("firstScene", "첫 번째 장면", 4, "대화방이 열릴 때 가장 먼저 보이는 장면 묘사")}
-        {kind === "plot" && T("characterRole", "캐릭터가 수행해야 할 역할", 3)}
-      </Section>
+      <div
+        className="touch-pan-y cursor-grab active:cursor-grabbing"
+        onPointerDown={(event) => {
+          const target = event.target;
+          if (target instanceof HTMLElement && target.closest("input, textarea, select, button, a, [contenteditable='true']")) return;
+          if (event.pointerType === "mouse" && event.button !== 0) return;
+          dragStartX.current = event.clientX;
+          event.currentTarget.setPointerCapture(event.pointerId);
+        }}
+        onPointerUp={(event) => {
+          if (dragStartX.current === null) return;
+          const delta = event.clientX - dragStartX.current;
+          dragStartX.current = null;
+          if (Math.abs(delta) > 60) setStep((current) => Math.max(0, Math.min(EDIT_STEPS.length - 1, current + (delta < 0 ? 1 : -1))));
+        }}
+        onPointerCancel={() => { dragStartX.current = null; }}
+      >
+        {step === 0 && (
+          <Section title="기본 정보">
+            <Field label="제목 *"><TextInput value={title} maxLength={80} onChange={(e) => setTitle(e.target.value)} /></Field>
+            {T("oneLine", kind === "storychat" ? "이야기 개요" : "한 줄 소개", 2)}
+            <Field label="장르">
+              <Select value={d.genre} onChange={(e) => setS("genre", e.target.value)}>
+                <option value="">선택 안 함</option>
+                {GENRES.map((g) => <option key={g}>{g}</option>)}
+              </Select>
+            </Field>
+            {T("setting", "배경 / 세계관", 3)}
+            {kind === "storychat" && <>{T("tone", "분위기와 문체", 2)}{T("startSituation", "시작 상황", 3)}</>}
+          </Section>
+        )}
 
-      <div className="flex gap-2">
-        <Btn onClick={save} disabled={busy} className="flex-1 py-3">{busy ? "저장 중…" : "플롯 저장"}</Btn>
+        {step === 1 && (
+          <Section title="등장인물과 관계">
+            <ObjectList label="주요 등장인물" items={d.characters} fields={[{ key: "name", label: "이름" }, { key: "role", label: "역할" }, { key: "desc", label: "설명", rows: 2 }]}
+              onChange={(v) => setD((p) => ({ ...p, characters: v as PlotData["characters"] }))} />
+            {T("relationships", "인물 간 관계", 3)}
+            <div className="space-y-2">
+              <div className="text-sm font-medium text-zinc-300">이 플롯에 연결할 캐릭터 (대화 시작 때 사용)</div>
+              {characters.length === 0 && <p className="text-xs text-zinc-500">아직 캐릭터가 없습니다. 먼저 캐릭터를 만들어 주세요.</p>}
+              {characters.map((c) => {
+                const l = links.find((x) => x.characterId === c.id);
+                return (
+                  <div key={c.id} className="flex items-center gap-2">
+                    <label className="flex w-36 shrink-0 items-center gap-2 text-sm"><input type="checkbox" checked={linkedIds.includes(c.id)} onChange={() => toggle(c.id)} /> <span className="truncate">{c.name}</span></label>
+                    {l && <TextInput placeholder="이 캐릭터가 맡을 역할" value={l.role} onChange={(e) => setLinks((p) => p.map((x) => (x.characterId === c.id ? { ...x, role: e.target.value } : x)))} />}
+                  </div>
+                );
+              })}
+            </div>
+          </Section>
+        )}
+
+        {step === 2 && (
+          <Section title="갈등과 전개">
+            {T("conflict", "핵심 갈등", 3)}
+            {kind === "plot" && <>{T("intro", "발단")}{T("development", "전개")}{T("crisis", "위기")}{T("climax", "절정")}{T("ending", "결말 방향")}</>}
+            <StringList label="주요 사건 (시간순)" items={d.keyEvents} onChange={(v) => setD((p) => ({ ...p, keyEvents: v }))} placeholder="사건 한 줄" />
+            {kind === "storychat" && T("ending", "결말 방향 (선택)", 2)}
+          </Section>
+        )}
+
+        {step === 3 && (
+          <Section title="규칙과 첫 장면">
+            {T("rules", "이야기의 규칙", 3, "예: 마법은 낮에는 쓸 수 없다")}
+            {T("firstScene", "첫 번째 장면", 4, "대화방이 열릴 때 가장 먼저 보이는 장면 묘사")}
+            {kind === "plot" && T("characterRole", "캐릭터가 수행해야 할 역할", 3)}
+          </Section>
+        )}
+      </div>
+
+      <div className="flex justify-end gap-2">
+        <Btn onClick={save} disabled={busy} className="px-3 py-1.5">{busy ? "저장 중…" : "플롯 저장"}</Btn>
         {id && <Btn variant="danger" onClick={remove}>삭제</Btn>}
       </div>
 
@@ -178,7 +227,9 @@ export default function PlotEditor({ id, initial, characters }: {
             <option value="">{links.length ? "연결된 첫 캐릭터" : "캐릭터 선택"}</option>
             {(links.length ? characters.filter((c) => linkedIds.includes(c.id)) : characters).map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
           </Select>
-          <Btn onClick={startChat} className="w-full py-3">대화 시작</Btn>
+          <div className="flex justify-end">
+            <Btn onClick={startChat} className="px-3 py-1.5">대화 시작</Btn>
+          </div>
         </Section>
       ) : <p className="text-center text-xs text-zinc-500">플롯을 저장하면 이 플롯으로 바로 대화를 시작할 수 있습니다.</p>}
       {node}

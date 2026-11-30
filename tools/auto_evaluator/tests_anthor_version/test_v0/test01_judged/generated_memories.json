@@ -1,0 +1,98 @@
+[
+  {
+    "evaluation_id": "step1",
+    "memory": {
+      "id": "cmwnahews0048q1gwazaea4kz",
+      "turn": 1,
+      "who": "윤서와 하린",
+      "time": "이번 대화 중, 윤서가 다음 달 독립을 앞둔 시점",
+      "place": "하린의 골목 서점",
+      "what": "윤서가 언니에게 줄 책을 고르고 하린이 여행 에세이를 추천함.",
+      "why": "윤서가 다음 달 독립 전 언니에게 책을 선물하려 함.",
+      "how": "하린이 북유럽 기행과 국내 시골길 책을 꺼내 예산과 카드 동봉을 제안하고 책상을 안부 묻음.",
+      "isMajor": true,
+      "eventTitle": "독립 앞둔 책 선물",
+      "eventDesc": "윤서가 다음 달 혼자 살기 시작한다고 밝히고 언니 선물용 책을 찾는다. 하린은 여행 에세이 두 권을 추천하며 새집 책상을 안부 묻는다."
+    },
+    "extraction_response": {
+      "memory": {
+        "id": "cmwnahews0048q1gwazaea4kz",
+        "turn": 1,
+        "who": "윤서와 하린",
+        "time": "이번 대화 중, 윤서가 다음 달 독립을 앞둔 시점",
+        "place": "하린의 골목 서점",
+        "what": "윤서가 언니에게 줄 책을 고르고 하린이 여행 에세이를 추천함.",
+        "why": "윤서가 다음 달 독립 전 언니에게 책을 선물하려 함.",
+        "how": "하린이 북유럽 기행과 국내 시골길 책을 꺼내 예산과 카드 동봉을 제안하고 책상을 안부 묻음.",
+        "isMajor": true,
+        "eventTitle": "독립 앞둔 책 선물",
+        "eventDesc": "윤서가 다음 달 혼자 살기 시작한다고 밝히고 언니 선물용 책을 찾는다. 하린은 여행 에세이 두 권을 추천하며 새집 책상을 안부 묻는다."
+      },
+      "removedId": null
+    }
+  },
+  {
+    "evaluation_id": "step6",
+    "memory": {
+      "id": "cmwnai8s00050q1gwlufqcav3",
+      "turn": 6,
+      "who": "윤서와 하린",
+      "time": "이번 대화 중, 윤서가 다음 달 독립을 앞둔 시점",
+      "place": "하린의 골목 서점",
+      "what": "윤서가 이사 후 밤의 적막을 걱정해 중고 라디오를 들이려 하고, 하린이 선물 책 포장을 제안함.",
+      "why": "윤서가 독립 후 너무 조용한 밤이 두려워 라디오 소리를 두고 싶어 함.",
+      "how": "빗소리를 들으며 찻잔을 내려놓은 윤서에게 하린이 라디오 조율법을 말한 뒤 선물 책으로 화제를 돌림.",
+      "isMajor": false,
+      "eventTitle": "",
+      "eventDesc": ""
+    },
+    "extraction_response": {
+      "memory": {
+        "id": "cmwnai8s00050q1gwlufqcav3",
+        "turn": 6,
+        "who": "윤서와 하린",
+        "time": "이번 대화 중, 윤서가 다음 달 독립을 앞둔 시점",
+        "place": "하린의 골목 서점",
+        "what": "윤서가 이사 후 밤의 적막을 걱정해 중고 라디오를 들이려 하고, 하린이 선물 책 포장을 제안함.",
+        "why": "윤서가 독립 후 너무 조용한 밤이 두려워 라디오 소리를 두고 싶어 함.",
+        "how": "빗소리를 들으며 찻잔을 내려놓은 윤서에게 하린이 라디오 조율법을 말한 뒤 선물 책으로 화제를 돌림.",
+        "isMajor": false,
+        "eventTitle": "",
+        "eventDesc": ""
+      },
+      "removedId": null
+    }
+  },
+  {
+    "evaluation_id": "step11",
+    "memory": {
+      "id": "cmwnaiyqj005sq1gwgyyd6a3g",
+      "turn": 11,
+      "who": "윤서와 하린",
+      "time": "이번 대화 중, 윤서가 다음 달 독립을 앞둔 시점",
+      "place": "하린의 골목 서점",
+      "what": "윤서가 언니에게 줄 카드에 ‘사랑해’를 쓰려 하고 하린이 짧게 쓰라 조언함",
+      "why": "윤서가 언니에게 얼굴 보고 말하기 쑥스러워서",
+      "how": "하린이 펜을 카드 옆으로 밀고 안 봐주며 리본은 다 쓴 뒤 매주겠다고 함",
+      "isMajor": false,
+      "eventTitle": "",
+      "eventDesc": ""
+    },
+    "extraction_response": {
+      "memory": {
+        "id": "cmwnaiyqj005sq1gwgyyd6a3g",
+        "turn": 11,
+        "who": "윤서와 하린",
+        "time": "이번 대화 중, 윤서가 다음 달 독립을 앞둔 시점",
+        "place": "하린의 골목 서점",
+        "what": "윤서가 언니에게 줄 카드에 ‘사랑해’를 쓰려 하고 하린이 짧게 쓰라 조언함",
+        "why": "윤서가 언니에게 얼굴 보고 말하기 쑥스러워서",
+        "how": "하린이 펜을 카드 옆으로 밀고 안 봐주며 리본은 다 쓴 뒤 매주겠다고 함",
+        "isMajor": false,
+        "eventTitle": "",
+        "eventDesc": ""
+      },
+      "removedId": null
+    }
+  }
+]

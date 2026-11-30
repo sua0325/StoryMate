@@ -7,12 +7,17 @@ import { extractLatest } from "@/lib/memory";
 type Ctx = { params: Promise<{ id: string }> };
 export const maxDuration = 60;
 
-// 가장 최근 응답 1턴을 AI가 5W1H로 정리해 저장 (force=true면 다시 만들기)
+// 완료된 응답에서 장기 기억을 압축합니다.
 export const POST = (req: Request, { params }: Ctx) =>
   guard(async () => {
     const { id } = await params;
     const userId = await getUserId();
-    const b = z.object({ force: z.boolean().default(false) }).parse(await readJson(req));
-    const r = await extractLatest(id, userId, b.force);
+    const b = z.object({
+      force: z.boolean().default(false),
+      messageId: z.string().min(1).max(100).optional(),
+      scenarioUserName: z.string().trim().min(1).max(60).optional(),
+    }).parse(await readJson(req));
+    const scenarioUserName = process.env.NODE_ENV === "development" ? b.scenarioUserName : undefined;
+    const r = await extractLatest(id, userId, b.force, scenarioUserName, b.messageId);
     return NextResponse.json(r);
   });
